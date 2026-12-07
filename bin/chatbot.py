@@ -1,12 +1,13 @@
 import logging
 import threading
 from collections.abc import Iterator
+from pathlib import Path
 
 import torch
 from jinja2.exceptions import TemplateError
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
-from optimum.intel import OVModelForCausalLM
+from optimum.intel import OVModelForCausalLM, OVModelForVisualCausalLM
 from transformers import AutoTokenizer, StoppingCriteria, StoppingCriteriaList, TextIteratorStreamer
 
 from config import (
@@ -25,6 +26,9 @@ logger = logging.getLogger(__name__)
 def load_openvino_model(model_path: str, ov_config: dict = ov_config):
     """
     Load an OpenVINO IR model and its tokenizer on CPU.
+
+    Multimodal exports (e.g. Qwen3.5) have a separate openvino_language_model.xml
+    and load with OVModelForVisualCausalLM; they are used for text only.
     Args:
         model_path: folder with the exported OpenVINO model and its tokenizer
         ov_config: OpenVINO runtime configuration
@@ -33,7 +37,9 @@ def load_openvino_model(model_path: str, ov_config: dict = ov_config):
     logger.info("Loading openvino model from %s", model_path)
     try:
         tokenizer = AutoTokenizer.from_pretrained(model_path)
-        model = OVModelForCausalLM.from_pretrained(model_path, device="CPU", ov_config=ov_config)
+        is_vlm = (Path(model_path) / "openvino_language_model.xml").exists()
+        model_class = OVModelForVisualCausalLM if is_vlm else OVModelForCausalLM
+        model = model_class.from_pretrained(model_path, device="CPU", ov_config=ov_config)
     except Exception as e:
         raise ValueError(f"Error loading openvino model: {e}") from e
     return model, tokenizer

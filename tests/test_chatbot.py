@@ -11,6 +11,25 @@ def test_unknown_model_key_is_rejected_before_loading_anything(monkeypatch):
         chatbot.RagEngine("not_a_model", vectorstore=object())
 
 
+@pytest.mark.parametrize(
+    "ir_file, expected",
+    [("openvino_model.xml", "OVModelForCausalLM"), ("openvino_language_model.xml", "OVModelForVisualCausalLM")],
+)
+def test_loader_picks_the_model_class_from_the_exported_files(tmp_path, monkeypatch, ir_file, expected):
+    (tmp_path / ir_file).write_text("<net/>")
+    loaded = []
+
+    def fake_class(name):
+        return type(name, (), {"from_pretrained": staticmethod(lambda path, **kw: loaded.append(name) or name)})
+
+    monkeypatch.setattr(chatbot, "OVModelForCausalLM", fake_class("OVModelForCausalLM"))
+    monkeypatch.setattr(chatbot, "OVModelForVisualCausalLM", fake_class("OVModelForVisualCausalLM"))
+    monkeypatch.setattr(chatbot.AutoTokenizer, "from_pretrained", lambda path: "tokenizer")
+    model, tokenizer = chatbot.load_openvino_model(str(tmp_path))
+    assert loaded == [expected]
+    assert tokenizer == "tokenizer"
+
+
 def test_messages_carry_system_prompt_question_and_all_passages(make_engine, docs):
     engine, _, _ = make_engine()
     system, user = engine.build_messages("What VHF channel?", docs)

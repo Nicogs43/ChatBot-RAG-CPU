@@ -64,14 +64,23 @@ model_dict = {
     "qwen_0.5b": _model("Qwen/Qwen2.5-0.5B-Instruct", QWEN_DEFAULT_RAG_PROMPT),
     "qwen_1.5b": _model("Qwen/Qwen2.5-1.5B-Instruct", QWEN_DEFAULT_RAG_PROMPT),
     "qwen_3b": _model("Qwen/Qwen2.5-3B-Instruct/int8", QWEN_DEFAULT_RAG_PROMPT),
+    # Multimodal export (OpenVINO/Qwen3.5-0.8B-fp16-ov), used for text only; thinking is off by default.
+    "qwen3.5_0.8b": _model("Qwen/Qwen3.5-0.8B/fp16", QWEN_DEFAULT_RAG_PROMPT),
 }
+
+# Language-model IR of a plain causal LM export and of a multimodal (vision-language) export.
+IR_FILES = ("openvino_model.xml", "openvino_language_model.xml")
 
 default_model = "qwen_0.5b"
 
 
 def available_models() -> list:
     """Keys of model_dict whose exported model is present on disk."""
-    return [key for key, details in model_dict.items() if (Path(details["model_path"]) / "openvino_model.xml").exists()]
+    return [
+        key
+        for key, details in model_dict.items()
+        if any((Path(details["model_path"]) / name).exists() for name in IR_FILES)
+    ]
 
 
 def model_label(model_key: str) -> str:

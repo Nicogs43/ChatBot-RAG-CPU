@@ -48,3 +48,16 @@ def test_available_models_lists_only_exports_on_disk(tmp_path, monkeypatch):
         },
     )
     assert config.available_models() == ["here"]
+
+
+def test_available_models_includes_vision_language_exports(tmp_path, monkeypatch):
+    # Multimodal exports such as Qwen3.5 have openvino_language_model.xml instead of openvino_model.xml.
+    vlm = tmp_path / "vlm"
+    vlm.mkdir()
+    (vlm / "openvino_language_model.xml").write_text("<net/>")
+    monkeypatch.setattr(config, "model_dict", {"vlm": {"model_path": str(vlm), "system_prompt": "x"}})
+    assert config.available_models() == ["vlm"]
+
+
+def test_qwen3_5_label_shows_precision():
+    assert config.model_label("qwen3.5_0.8b") == "Qwen3.5-0.8B (fp16)"

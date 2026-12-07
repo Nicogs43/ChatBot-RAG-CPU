@@ -16,9 +16,9 @@ dependencies = [
     # Inference engine and model export
     "openvino>=2026.4",
     "openvino-tokenizers>=2026.4",
-    "optimum-intel[openvino]>=2.0",
+    "optimum-intel[openvino]>=2.3",  # 2.3: Qwen3.5 support
     "nncf>=3.4",
-    "transformers>=5.0",
+    "transformers>=5.15",
     "torch>=2.15",
     # UI
     "gradio>=6.31",

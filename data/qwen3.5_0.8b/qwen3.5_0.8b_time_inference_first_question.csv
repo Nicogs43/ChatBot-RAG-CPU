@@ -1,0 +1,2 @@
+inference_time,proc_rss_mb_before,proc_rss_mb_after,proc_rss_mb_delta,proc_private_mb_before,proc_private_mb_after,proc_private_mb_delta,sys_percent_before,sys_percent_after,sys_used_mb_before,sys_used_mb_after,proc_rss_mb_peak_during_inference,proc_rss_mb_peak_over_before,peak_source
+9.339037800004007,1293.35,5666.39,4373.04,5239.55,7974.25,2734.7,64.1,89.8,10052.74,14081.99,5670.17,4376.82,os
