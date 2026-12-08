@@ -66,6 +66,7 @@ model_dict = {
     "qwen_3b": _model("Qwen/Qwen2.5-3B-Instruct/int8", QWEN_DEFAULT_RAG_PROMPT),
     # Multimodal export (OpenVINO/Qwen3.5-0.8B-fp16-ov), used for text only; thinking is off by default.
     "qwen3.5_0.8b": _model("Qwen/Qwen3.5-0.8B/fp16", QWEN_DEFAULT_RAG_PROMPT),
+    "qwen3.5_0.8b_int8": _model("Qwen/Qwen3.5-0.8B/int8", QWEN_DEFAULT_RAG_PROMPT),  # OpenVINO/Qwen3.5-0.8B-int8-ov
 }
 
 # Language-model IR of a plain causal LM export and of a multimodal (vision-language) export.

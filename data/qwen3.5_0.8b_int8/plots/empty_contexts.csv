@@ -1,0 +1,46 @@
+model,run,question_index,user_input,llm_context_precision_without_reference,context_recall,factual_correctness,faithfulness,answer_relevancy,semantic_similarity
+Qwen3.5-0.8B (int8),1,8,What are the main dangers in the port of Naples ?,0.0,0.0,0.0,0.0,0.9825625205490346,0.770456622130788
+Qwen3.5-0.8B (int8),1,10,Is it possible to land on the island of Pianosa in the Tremiti Islands?,0.0,0.0,0.0,0.0,0.9549134803972357,0.6431083076261931
+Qwen3.5-0.8B (int8),1,16,What is the marrobbio phenomenon ?,0.0,0.0,0.31,0.0,0.9999999999998047,0.8905520161095339
+Qwen3.5-0.8B (int8),1,18,What are the navigational hazards near the island of Giglio in the Tuscan Archipelago?,0.0,0.0,0.0,0.0,0.9362718854982468,0.6946413238736988
+Qwen3.5-0.8B (int8),1,21,What currents are there in the port of Chioggia ?,0.0,0.0,0.0,0.0,0.9539566591275239,0.5663516329386793
+Qwen3.5-0.8B (int8),2,8,What are the main dangers in the port of Naples ?,0.0,0.0,0.0,0.0,0.9825625205490346,0.770456622130788
+Qwen3.5-0.8B (int8),2,10,Is it possible to land on the island of Pianosa in the Tremiti Islands?,0.0,0.0,0.0,0.0,0.9549134803972357,0.6431083076261931
+Qwen3.5-0.8B (int8),2,16,What is the marrobbio phenomenon ?,0.0,0.0,0.31,0.0,0.9999999999998047,0.8905520161095339
+Qwen3.5-0.8B (int8),2,18,What are the navigational hazards near the island of Giglio in the Tuscan Archipelago?,0.0,0.0,0.0,0.0,0.9362718854982468,0.6946413238736988
+Qwen3.5-0.8B (int8),2,21,What currents are there in the port of Chioggia ?,0.0,0.0,0.0,0.0,0.9481758744053198,0.5663516329386793
+Qwen3.5-0.8B (int8),3,8,What are the main dangers in the port of Naples ?,0.0,0.0,0.0,0.0,0.9825625205490346,0.770456622130788
+Qwen3.5-0.8B (int8),3,10,Is it possible to land on the island of Pianosa in the Tremiti Islands?,0.0,0.0,0.33,0.0,0.9549134803972357,0.6431083076261931
+Qwen3.5-0.8B (int8),3,16,What is the marrobbio phenomenon ?,0.0,0.0,0.31,0.0,0.9999999999998047,0.8905520161095339
+Qwen3.5-0.8B (int8),3,18,What are the navigational hazards near the island of Giglio in the Tuscan Archipelago?,0.0,0.0,0.0,0.0,0.9362718854982468,0.6946413238736988
+Qwen3.5-0.8B (int8),3,21,What currents are there in the port of Chioggia ?,0.0,0.0,0.0,0.0,0.9539566591275239,0.5663516329386793
+Qwen3.5-0.8B (fp16),1,8,What are the main dangers in the port of Naples ?,0.0,0.0,0.0,0.0,0.9881414215740328,0.7742699444976625
+Qwen3.5-0.8B (fp16),1,10,Is it possible to land on the island of Pianosa in the Tremiti Islands?,0.0,0.0,0.0,0.0,0.9846084208137112,0.6294602628250112
+Qwen3.5-0.8B (fp16),1,16,What is the marrobbio phenomenon ?,0.0,0.0,0.0,0.0,0.8727823336700995,0.8664113705233409
+Qwen3.5-0.8B (fp16),1,18,What are the navigational hazards near the island of Giglio in the Tuscan Archipelago?,0.0,0.0,0.0,0.0,0.9362718854982468,0.7014751638768086
+Qwen3.5-0.8B (fp16),1,21,What currents are there in the port of Chioggia ?,0.0,0.0,0.0,0.0,0.0,0.6118755717427777
+Qwen3.5-0.8B (fp16),2,8,What are the main dangers in the port of Naples ?,0.0,0.0,0.0,0.0,0.9881414215740328,0.7742699444976625
+Qwen3.5-0.8B (fp16),2,10,Is it possible to land on the island of Pianosa in the Tremiti Islands?,0.0,0.0,0.0,0.0,0.9846084208137112,0.6294602628250112
+Qwen3.5-0.8B (fp16),2,16,What is the marrobbio phenomenon ?,0.0,0.0,0.0,0.0,0.8683504035774798,0.8664113705233409
+Qwen3.5-0.8B (fp16),2,18,What are the navigational hazards near the island of Giglio in the Tuscan Archipelago?,0.0,0.0,0.0,0.0,0.9362718854982468,0.7014751638768086
+Qwen3.5-0.8B (fp16),2,21,What currents are there in the port of Chioggia ?,0.0,0.0,0.0,0.0,0.0,0.6118755717427777
+Qwen3.5-0.8B (fp16),3,8,What are the main dangers in the port of Naples ?,0.0,0.0,0.0,0.0,0.9881414215740328,0.7742699444976625
+Qwen3.5-0.8B (fp16),3,10,Is it possible to land on the island of Pianosa in the Tremiti Islands?,0.0,0.0,0.0,0.0,0.9846084208137112,0.6294602628250112
+Qwen3.5-0.8B (fp16),3,16,What is the marrobbio phenomenon ?,0.0,0.0,0.0,0.0,0.8683504035774798,0.8664113705233409
+Qwen3.5-0.8B (fp16),3,18,What are the navigational hazards near the island of Giglio in the Tuscan Archipelago?,0.0,0.0,0.0,0.0,0.9362718854982468,0.7014751638768086
+Qwen3.5-0.8B (fp16),3,21,What currents are there in the port of Chioggia ?,0.0,0.0,0.0,0.0,0.0,0.6118755717427777
+Qwen2.5-0.5B-Instruct,1,8,What are the main dangers in the port of Naples ?,0.0,0.0,0.08,0.0,0.9130663954557255,0.7795634451560624
+Qwen2.5-0.5B-Instruct,1,10,Is it possible to land on the island of Pianosa in the Tremiti Islands?,0.0,0.0,0.0,0.0,0.8118000700402669,0.5050384804155315
+Qwen2.5-0.5B-Instruct,1,16,What is the marrobbio phenomenon ?,0.0,0.0,0.0,0.0,0.9999999999998047,0.7687869362182476
+Qwen2.5-0.5B-Instruct,1,18,What are the navigational hazards near the island of Giglio in the Tuscan Archipelago?,0.0,0.0,0.0,0.0,0.8821830543115067,0.6858086598311282
+Qwen2.5-0.5B-Instruct,1,21,What currents are there in the port of Chioggia ?,0.0,0.0,0.0,0.0,0.8826617641369469,0.6497676532717587
+Qwen2.5-0.5B-Instruct,2,8,What are the main dangers in the port of Naples ?,0.0,0.0,0.08,0.0,0.9130663954557255,0.7795634451560624
+Qwen2.5-0.5B-Instruct,2,10,Is it possible to land on the island of Pianosa in the Tremiti Islands?,0.0,0.0,0.0,0.0,0.8066016317871304,0.5050384804155315
+Qwen2.5-0.5B-Instruct,2,16,What is the marrobbio phenomenon ?,0.0,0.0,0.0,0.0,0.9999999999998047,0.7687869362182476
+Qwen2.5-0.5B-Instruct,2,18,What are the navigational hazards near the island of Giglio in the Tuscan Archipelago?,0.0,0.0,0.0,0.0,0.8600836595788519,0.6858086598311282
+Qwen2.5-0.5B-Instruct,2,21,What currents are there in the port of Chioggia ?,0.0,0.0,0.13,0.0,0.8602535563357384,0.6497676532717587
+Qwen2.5-0.5B-Instruct,3,8,What are the main dangers in the port of Naples ?,0.0,0.0,0.08,0.0,0.9130663954557255,0.7795634451560624
+Qwen2.5-0.5B-Instruct,3,10,Is it possible to land on the island of Pianosa in the Tremiti Islands?,0.0,0.0,0.0,0.0,0.8066016317871304,0.5050384804155315
+Qwen2.5-0.5B-Instruct,3,16,What is the marrobbio phenomenon ?,0.0,0.0,0.0,0.0,0.9999999999998047,0.7687869362182476
+Qwen2.5-0.5B-Instruct,3,18,What are the navigational hazards near the island of Giglio in the Tuscan Archipelago?,0.0,0.0,0.0,0.0,0.8600836595788519,0.6858086598311282
+Qwen2.5-0.5B-Instruct,3,21,What currents are there in the port of Chioggia ?,0.0,0.0,0.0,0.0,0.8855101349164974,0.6497676532717587
