@@ -1,0 +1,46 @@
+﻿# "Disinstalla MarineChat": removes the shortcuts and the MarineChat folder, optionally keeping data\ (models and
+# documents) so that a later installation does not download them again. Copied next to app\ by install.ps1.
+$ErrorActionPreference = 'Stop'
+
+$MC = Join-Path $env:LOCALAPPDATA 'MarineChat'
+
+function Read-YesNo([string]$Question) {
+    while ($true) {
+        $answer = (Read-Host "$Question (S/N)").Trim().ToUpper()
+        if ($answer -in 'S', 'SI', 'SÌ', 'Y') { return $true }
+        if ($answer -in 'N', 'NO') { return $false }
+    }
+}
+
+if (-not (Read-YesNo 'Vuoi disinstallare MarineChat?')) { exit 0 }
+$keepData = Read-YesNo 'Vuoi tenere i modelli e i documenti scaricati?'
+
+# Stop a running chat (Python of app\.venv), otherwise its files cannot be deleted.
+$venv = Join-Path $MC 'app\.venv'
+Get-CimInstance Win32_Process -Filter "Name = 'python.exe'" |
+    Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith($venv, [StringComparison]::OrdinalIgnoreCase) } |
+    ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+
+$desktop = [Environment]::GetFolderPath('Desktop')
+foreach ($name in 'MarineChat.lnk', 'Aggiorna MarineChat.lnk') {
+    Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $desktop $name)
+}
+Remove-Item -Recurse -Force -ErrorAction SilentlyContinue (Join-Path ([Environment]::GetFolderPath('Programs')) 'MarineChat')
+
+# This script lives in $MC: leave the folder first, then delete everything but data\ when asked to keep it.
+Set-Location $env:TEMP
+try {
+    if ($keepData) {
+        Get-ChildItem -Force $MC | Where-Object { $_.Name -ne 'data' } | Remove-Item -Recurse -Force
+        Write-Host "MarineChat è stato disinstallato. Modelli e documenti sono rimasti in $(Join-Path $MC 'data')." -ForegroundColor Green
+    }
+    else {
+        Remove-Item -Recurse -Force $MC
+        Write-Host 'MarineChat è stato disinstallato.' -ForegroundColor Green
+    }
+}
+catch {
+    Write-Host "Non sono riuscito a cancellare tutto: $($_.Exception.Message)" -ForegroundColor Yellow
+    Write-Host "Puoi cancellare a mano la cartella $MC."
+}
+Read-Host 'Premi Invio per chiudere' | Out-Null
