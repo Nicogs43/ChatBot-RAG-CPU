@@ -7,7 +7,8 @@ import time
 import gradio as gr
 
 from chatbot import RagEngine, load_retrieval_resources
-from config import available_models, default_model, model_label
+from config import available_models, default_model, default_retrieval_profile, model_label
+from retrieval import add_retrieval_arguments
 
 EXAMPLES = [
     "What are the typical winds in Genoa?",
@@ -21,22 +22,25 @@ WAITING_NOTE = "*Reading the passages. On a small CPU the first words can take a
 # ---------------------------------------------------------------------------
 # Engine state: one model in memory at a time, shared by everyone using the page
 # ---------------------------------------------------------------------------
-_resources = None  # (vectorstore, reranker), loaded once
+_retriever = None  # loaded once
 _engine = None
+# Set from the command line at start; the same for the whole session.
+_profile = default_retrieval_profile
+_match_language = False
 _engine_lock = threading.Lock()
 
 
 def load_model(model_key: str) -> RagEngine:
     """Make `model_key` the model in memory, releasing the previous one first."""
-    global _resources, _engine
+    global _retriever, _engine
     with _engine_lock:
         if _engine is not None and _engine.model_key == model_key:
             return _engine
-        if _resources is None:
-            _resources = load_retrieval_resources()
+        if _retriever is None:
+            _retriever = load_retrieval_resources(profile=_profile)
         _engine = None  # free the RAM of the old model before loading the new one
         gc.collect()
-        _engine = RagEngine(model_key, *_resources)
+        _engine = RagEngine(model_key, _retriever, match_language=_match_language)
         return _engine
 
 
@@ -365,7 +369,9 @@ if __name__ == "__main__":
         help="Model loaded at start (it can be changed in the page)",
     )
     parser.add_argument("--no-browser", action="store_true", help="Do not open a browser tab at start")
+    add_retrieval_arguments(parser)
     args = parser.parse_args()
+    _profile, _match_language = args.profile, args.match_language
 
     load_model(args.model)
     build_demo(models, args.model).launch(inbrowser=not args.no_browser, theme=theme, css=CSS)

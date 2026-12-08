@@ -9,6 +9,7 @@ import pandas as pd
 
 from chatbot import RagEngine, load_retrieval_resources
 from config import DATA_DIR, QUESTIONS_PATH, model_dict
+from retrieval import add_retrieval_arguments
 
 logging.basicConfig(level=logging.INFO)
 
@@ -28,21 +29,28 @@ def main():
         default=DATA_DIR,
         help="Where to write <model>_data_with_answer.csv (default: data/, which holds the thesis results)",
     )
+    parser.add_argument(
+        "--questions",
+        type=Path,
+        default=QUESTIONS_PATH,
+        help="CSV with Question and ground_truths columns (default: the 25 English questions)",
+    )
+    add_retrieval_arguments(parser)
     args = parser.parse_args()
 
     # Load the question dataset
     try:
-        data = pd.read_csv(QUESTIONS_PATH)
+        data = pd.read_csv(args.questions)
     except FileNotFoundError:
-        raise ValueError(f"Question dataset not found: {QUESTIONS_PATH}") from None
+        raise ValueError(f"Question dataset not found: {args.questions}") from None
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
-    vectorstore, reranker = load_retrieval_resources()
+    retriever = load_retrieval_resources(profile=args.profile)
 
     for model_name in args.models:
         logging.info(f"Testing model: {model_name}")
-        engine = RagEngine(model_name, vectorstore, reranker)
+        engine = RagEngine(model_name, retriever, match_language=args.match_language)
 
         # Collect answers (and the retrieved contexts) for this model
         answers, contexts = [], []

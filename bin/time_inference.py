@@ -12,6 +12,7 @@ import psutil
 
 from chatbot import RagEngine, load_retrieval_resources
 from config import INFERENCE_TIME_DIR, QUESTIONS_PATH, model_dict
+from retrieval import add_retrieval_arguments
 
 logging.basicConfig(level=logging.INFO)
 
@@ -161,6 +162,7 @@ def main():
         default=INFERENCE_TIME_DIR,
         help="Where to write the CSVs (default: data/inference_time/, which holds the thesis results)",
     )
+    add_retrieval_arguments(parser)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     suffix = "first_question" if args.mode == "first" else "new"
@@ -175,7 +177,7 @@ def main():
     if args.mode == "first":
         questions = questions[:1]
 
-    vectorstore, reranker = load_retrieval_resources()
+    retriever = load_retrieval_resources(profile=args.profile)
 
     time_init_dict = {}
     interrupted = False
@@ -186,7 +188,7 @@ def main():
         try:
             init_ram_before = get_memory_snapshot()
             start_time_initialization = time.perf_counter()
-            engine = RagEngine(model_name, vectorstore, reranker)
+            engine = RagEngine(model_name, retriever, match_language=args.match_language)
             init_time = time.perf_counter() - start_time_initialization
             init_ram_after = get_memory_snapshot()
             time_init_dict[model_name] = {
@@ -223,8 +225,7 @@ def main():
         if interrupted:
             break
 
-    del vectorstore
-    del reranker
+    del retriever
     logging.info("All models tested. Resources cleaned up.")
 
 

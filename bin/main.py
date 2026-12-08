@@ -3,6 +3,7 @@ import time
 
 from chatbot import RagEngine, load_retrieval_resources
 from config import model_dict
+from retrieval import add_retrieval_arguments
 
 
 def main():
@@ -10,10 +11,11 @@ def main():
     parser.add_argument(
         "--model", choices=list(model_dict), default="phi_int4", help="Model key from config.model_dict"
     )
+    add_retrieval_arguments(parser)
     args = parser.parse_args()
 
-    vectorstore, reranker = load_retrieval_resources()
-    engine = RagEngine(args.model, vectorstore, reranker)
+    retriever = load_retrieval_resources(profile=args.profile)
+    engine = RagEngine(args.model, retriever, match_language=args.match_language)
 
     try:
         # take the input from the user inside a loop to keep the chatbot running
@@ -30,7 +32,7 @@ def main():
         engine.cancel()
         print("\nSession ended.")
     finally:
-        del engine, vectorstore, reranker
+        del engine, retriever
         print("Resources released.")
 
 

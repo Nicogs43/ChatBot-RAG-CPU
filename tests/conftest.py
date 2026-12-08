@@ -62,6 +62,23 @@ class FakeReranker:
         ]
 
 
+class FakeRetriever:
+    """Like retrieval.Retriever: always finds `docs`."""
+
+    name = "fake"
+
+    def __init__(self, docs):
+        self.docs = docs
+
+    def search(self, question):
+        from vectordb import RetrievalResult
+
+        return RetrievalResult(candidates=self.docs, final=self.docs)
+
+    def retrieve(self, question):
+        return self.search(question).final
+
+
 @pytest.fixture
 def docs():
     return [
@@ -74,12 +91,12 @@ def docs():
 def make_engine(monkeypatch, docs):
     """Build a RagEngine around fakes. Returns (engine, model, tokenizer)."""
 
-    def _make(model=None, tokenizer=None, retrieved=None):
+    def _make(model=None, tokenizer=None, retrieved=None, match_language=False):
         model = model or FakeModel()
         tokenizer = tokenizer or FakeTokenizer()
         monkeypatch.setattr(chatbot, "load_openvino_model", lambda path: (model, tokenizer))
-        monkeypatch.setattr(chatbot, "retrieve_documents", lambda *a, **k: docs if retrieved is None else retrieved)
-        engine = chatbot.RagEngine("qwen_0.5b", vectorstore=object(), reranker=None)
+        retriever = FakeRetriever(docs if retrieved is None else retrieved)
+        engine = chatbot.RagEngine("qwen_0.5b", retriever, match_language=match_language)
         return engine, model, tokenizer
 
     return _make

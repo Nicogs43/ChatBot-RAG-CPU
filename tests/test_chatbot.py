@@ -2,13 +2,14 @@ import pytest
 from conftest import FakeModel, FakeTokenizer
 
 import chatbot
+import config
 from config import USER_PROMPT_TEMPLATE, generation_kwargs
 
 
 def test_unknown_model_key_is_rejected_before_loading_anything(monkeypatch):
     monkeypatch.setattr(chatbot, "load_openvino_model", lambda path: pytest.fail("must not load"))
     with pytest.raises(KeyError, match="Unknown model"):
-        chatbot.RagEngine("not_a_model", vectorstore=object())
+        chatbot.RagEngine("not_a_model", retriever=object())
 
 
 @pytest.mark.parametrize(
@@ -103,3 +104,18 @@ def test_cancel_before_a_question_does_not_block_the_next_answer(make_engine, do
     engine, _, _ = make_engine()
     engine.cancel()
     assert "".join(engine.stream("q", docs)) == "Channel 12 and 16."
+
+
+def test_match_language_appends_the_instruction(make_engine):
+    engine, _, _ = make_engine(match_language=True)
+    assert engine.system_prompt == config.QWEN_DEFAULT_RAG_PROMPT + "\n" + config.LANGUAGE_INSTRUCTION
+
+
+def test_default_system_prompt_is_unchanged(make_engine):
+    engine, _, _ = make_engine()
+    assert engine.system_prompt == config.QWEN_DEFAULT_RAG_PROMPT
+
+
+def test_retrieve_delegates_to_the_retriever(make_engine, docs):
+    engine, _, _ = make_engine()
+    assert engine.retrieve("q") == docs

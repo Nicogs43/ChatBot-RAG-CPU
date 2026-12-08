@@ -5,20 +5,19 @@ from pathlib import Path
 
 import torch
 from jinja2.exceptions import TemplateError
-from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
 from optimum.intel import OVModelForCausalLM, OVModelForVisualCausalLM
 from transformers import AutoTokenizer, StoppingCriteria, StoppingCriteriaList, TextIteratorStreamer
 
 from config import (
+    LANGUAGE_INSTRUCTION,
     USER_PROMPT_TEMPLATE,
+    default_retrieval_profile,
     generation_kwargs,
     model_dict,
     ov_config,
-    retrieval_config,
-    vectorstore_path,
 )
-from vectordb import load_ov_embedding_model, load_reranker_model, retrieve_documents
+from retrieval import Retriever, load_retriever
 
 logger = logging.getLogger(__name__)
 
@@ -45,19 +44,9 @@ def load_openvino_model(model_path: str, ov_config: dict = ov_config):
     return model, tokenizer
 
 
-def load_retrieval_resources(use_reranker: bool = True):
-    """Load what every model shares: the FAISS index (with its embedding model) and the reranker."""
-    logger.info("Loading vectorstore from %s", vectorstore_path)
-    try:
-        vectorstore = FAISS.load_local(
-            vectorstore_path,
-            embeddings=load_ov_embedding_model(),
-            allow_dangerous_deserialization=True,  # the index is a local pickle
-        )
-    except Exception as e:
-        raise ValueError(f"Error loading vectorstore: {e}") from e
-    reranker = load_reranker_model() if use_reranker else None
-    return vectorstore, reranker
+def load_retrieval_resources(use_reranker: bool = True, profile: str = default_retrieval_profile) -> Retriever:
+    """Load what every model shares: the retrieval pipeline of a profile of config.retrieval_profiles."""
+    return load_retriever(profile, use_reranker=use_reranker)
 
 
 class _StopFlag(StoppingCriteria):
@@ -73,23 +62,25 @@ class _StopFlag(StoppingCriteria):
 class RagEngine:
     """Retrieval + generation for one model of config.model_dict.
 
-    The vectorstore and reranker are passed in so that several engines (one per
-    model, as in the evaluation scripts) can share them.
+    The retriever is passed in so that several engines (one per model, as in the
+    evaluation scripts) can share it. With match_language the system prompt asks
+    to answer in the language of the question.
     """
 
-    def __init__(self, model_key: str, vectorstore: FAISS, reranker=None):
+    def __init__(self, model_key: str, retriever: Retriever, match_language: bool = False):
         if model_key not in model_dict:
             raise KeyError(f"Unknown model '{model_key}'. Available: {', '.join(model_dict)}")
         self.model_key = model_key
         self.system_prompt = model_dict[model_key]["system_prompt"]
-        self.vectorstore = vectorstore
-        self.reranker = reranker
+        if match_language:
+            self.system_prompt += "\n" + LANGUAGE_INSTRUCTION
+        self.retriever = retriever
         self.model, self.tokenizer = load_openvino_model(model_dict[model_key]["model_path"])
         self._stop = _StopFlag()
         self._lock = threading.Lock()  # one generation at a time per model
 
     def retrieve(self, question: str) -> list[Document]:
-        return retrieve_documents(self.vectorstore, question, reranker=self.reranker, **retrieval_config)
+        return self.retriever.retrieve(question)
 
     def build_messages(self, question: str, docs: list[Document]) -> list[dict]:
         context = "\n\n".join(doc.page_content for doc in docs)
