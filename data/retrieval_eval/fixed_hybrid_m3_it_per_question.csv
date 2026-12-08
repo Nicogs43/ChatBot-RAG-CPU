@@ -1,0 +1,25 @@
+question_index,question,hit_final,hit_candidates,reciprocal_rank,empty,seconds,gold_pages,final_pages,final_places,final_scores,candidate_pages
+0,Quali sono i venti tipici a Genova?,True,True,1.0,False,15.506075399986003,11,11;18,Genova;Golfo Marconi,0.278;0.207,11;12;11;11;237;16;18;16;103;162;207;204;0;16;0;14;81;16;162;77
+1,Qual è la profondità del fondale nel porto di Alassio?,True,True,1.0,False,12.00670699996408,3,3;4,Capo Mele;Porto di Alassio,0.560;0.533,4;4;3;3;87;83;41;4;238;115;29;108;248;91;234;26;102;24;247;261
+2,Qual è il canale VHF del porto di Imperia?,True,True,1.0,False,7.130472799995914,2;3,2;3,Imperia;Porto di Alassio,0.991;0.988,2;2;3;2;105;2;242;187;25;249;134;251;2;249;256;82;247;190;248;37
+3,Dove si trova il Golfo Marconi?,True,True,1.0,False,6.341803700022865,18,18;19,Promontorio di Portofino;Golfo Marconi,0.825;0.825,18;18;20;19;163;177;143;41;106;142;142;106;18;40;41;19;198;142;123;150
+4,Mi dici l'indirizzo email del porto di Ischia?,True,True,1.0,False,6.539889400009997,105,105;105,Canale d’Ischia;Porto d’Ischia,0.904;0.121,105;105;242;256;106;58;105;105;267;246;268;105;248;49;262;80;207;167;231;73
+5,Come si entra nel porto di Genova? Quali istruzioni devo seguire e a cosa devo fare attenzione?,True,True,1.0,False,7.097085400018841,11;15;17;18,15;18,Genova;Genova,0.441;0.361,16;18;18;15;11;11;15;180;163;83;83;182;94;15;163;178;125;182;16;166
+6,Quanto sono forti le maree nel porto di Ancona?,True,True,1.0,False,6.86839980003424,234,234,Punta Mezaluna,0.206,234;236;234;83;119;237;11;234;11;249;237;257;81;234;196;250;121;26;235;200
+7,Quali sono i pericoli principali nel porto di Napoli?,True,True,1.0,False,17.454182100016624,113,113,Napoli,0.145,111;108;113;108;108;110;111;108;113;62;110;249;112;83;112;231;106;167;107;111
+8,Da quali venti è riparato il porto di Otranto?,True,True,1.0,False,10.40649119997397,209,209,Porto di Otranto,0.376,209;209;210;210;210;210;209;200;79;200;28;197;209;94;201;209;247;185;247;157
+9,Si può sbarcare sull'isola di Pianosa alle Tremiti?,True,True,0.5,False,6.812634400033858,228,229;228,Isola Pianosa;Isola Pianosa,0.709;0.657,229;228;228;42;228;42;42;228;42;42;228;229;39;105;229;125;190;41;88;153
+10,Quali sono i punti cospicui per riconoscere Capo Mele dal mare?,True,True,1.0,False,6.835397900023963,3,3;3,Capo Mele;Capo Berta,0.369;0.226,3;3;3;82;200;200;207;215;3;202;179;205;40;212;2;77;85;202;183;200
+11,Dove posso ancorare vicino al porto di Sanremo?,True,True,1.0,False,7.044466699997429,1,1,San Remo,0.829,1;1;95;234;26;187;238;187;209;86;166;122;20;181;4;171;103;190;196;3
+12,Mi descrivi il porto di Carloforte?,True,True,1.0,False,7.705426600005012,81,81;81,Carloforte;Carloforte,0.198;0.156,81;81;81;81;246;250;79;73;185;142;209;85;248;143;49;142;261;142;238;142
+13,C'è un canale VHF da contattare per informazioni sul passaggio dello Stretto di Messina?,True,True,1.0,False,17.21352459996706,130;182,130;131,Pilotage;Pilotage,0.995;0.984,130;131;191;163;182;91;17;163;187;212;186;162;129;8;141;40;162;131;192;132
+14,A quali venti è esposto il porto di Trapani?,True,True,1.0,False,12.576957600016613,151,151;151,Trapani;Trapani,0.716;0.212,153;151;151;85;143;215;151;185;142;81;150;209;142;200;142;200;164;11;142;5
+15,Che cos'è il fenomeno del marrobbio?,True,True,1.0,False,6.368426300003193,143;154;162,162;143,None;Valletta Harbors,0.789;0.116,162;154;143;143;134;142;50;142;114;21;142;150;148;229;116;39;115;142;74;142
+16,Qual è la dimensione massima delle imbarcazioni accolte nel porto di Sanremo?,False,True,0.0,False,7.713197399978526,1,166,Porto di Palermo,0.109,6;1;81;83;6;239;250;253;250;210;238;66;119;26;247;257;157;11;166;67
+17,Quali sono i pericoli per la navigazione vicino all'Isola del Giglio nell'Arcipelago Toscano?,True,True,0.5,False,7.070521700021345,43,39;43,Arcipelago Toscano;Isola di Giannutri,0.788;0.658,39;39;39;42;42;43;0;105;39;163;42;39;159;86;202;231;4;43;228;24
+18,Quali pericoli ci sono entrando di notte nel porto di Civitavecchia?,True,True,1.0,False,11.036797399981879,97,97,Civitavecchia,0.773,96;96;97;62;256;98;97;249;95;96;8;83;38;95;3;178;18;97;134;97
+20,Che correnti ci sono nel porto di Chioggia?,True,True,1.0,False,21.648586499970406,247,247;247,Porto di Chioggia;Porto di Chioggia,0.822;0.772,247;247;246;247;247;248;247;248;248;247;246;160;248;83;246;39;250;3;248;215
+21,Qual è il pescaggio nel porto di Rimini?,True,True,1.0,False,8.671492399997078,238,238,Riccione,0.173,238;15;83;40;239;15;238;96;142;37;85;28;143;1;261;19;142;19;142;242
+22,La rada di Portoferraio è sicura per l'ancoraggio?,True,True,1.0,False,6.760775599977933,42,42;41,Portoferraio;Portoferraio,0.976;0.262,42;41;22;41;26;104;180;80;42;26;25;267;21;23;22;105;25;112;78;64
+23,Quali divieti ci sono nell'Area Marina Protetta di Portofino?,True,True,1.0,False,7.491121099970769,19,19;19,Portofino;Portofino,0.883;0.779,19;19;19;231;101;18;15;18;15;18;27;100;18;39;19;203;27;228;176;55
+24,In quale parte del porto della Spezia si trova la base navale?,True,True,1.0,False,7.3267626000451855,22,22;22,Rada di La Spezia;Rada di La Spezia,0.958;0.417,22;21;23;21;22;21;21;23;22;21;25;23;21;211;23;265;24;26;65;22

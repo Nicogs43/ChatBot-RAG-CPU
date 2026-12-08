@@ -57,7 +57,14 @@ Ablazioni (indice 400/50, 20 candidati, top 2, soglia 0):
 | senza BM25 (solo vettori + reranker) | 0.917 | 0.875 |
 | senza intestazioni di sezione nei chunk | 0.667 | 0.792 |
 
-Le intestazioni `[luogo — sezione — settore]` sono il contributo singolo più grande, perché dicono al reranker di quale porto parla un chunk. Su queste 24 domande BM25 non cambia il risultato. Lo tengo comunque nel profilo perché costa poco e aiuta sui nomi propri e sui numeri esatti (canali VHF, profondità), che queste domande coprono poco.
+Le intestazioni `[luogo — sezione — settore]` sono il contributo singolo più grande, perché dicono al reranker di quale porto parla un chunk. Nella griglia BM25 sembrava ininfluente, ma era falsato da un difetto poi corretto. `BM25Retriever` restituiva sempre 20 chunk: quando i termini della domanda trovavano pochi chunk, completava la lista con chunk a punteggio zero presi dalla fine del PDF, e la fusione RRF li trattava come risultati veri. Ora BM25 restituisce solo i chunk che hanno almeno un termine in comune con la domanda (`bm25_search`). Rifatto dopo la correzione, il profilo scelto (800/100, 20 candidati, top 2, soglia 0.1) dà gli stessi numeri di prima, e BM25 ora serve:
+
+| Variante (profilo scelto, dopo la correzione) | hit EN | hit IT | recall candidati IT |
+|---|---|---|---|
+| con BM25 (`fixed_hybrid_m3`) | 1.000 | 0.958 | 1.000 |
+| senza BM25 (`fixed_hybrid_m3_nobm25`) | 1.000 | 0.917 | 0.958 |
+
+I run della griglia sono precedenti alla correzione.
 
 ### Perché 800/100, 20 candidati, top 2, soglia 0.1
 

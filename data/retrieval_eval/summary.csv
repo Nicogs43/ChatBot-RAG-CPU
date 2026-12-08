@@ -21,3 +21,7 @@ g400nh_c20,hybrid_m3,en,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0,
 g400nh_c20,hybrid_m3,it,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 20, ""vectorstore_path"": ""../vectorstore_bge-m3_400_50_noheaders""}",0.7916666666666666,1.0,0.75,0,7.165189916675445,24
 chosen_800_c20_n2_t01,hybrid_m3,en,"{""vectorstore_path"": ""../vectorstore_bge-m3_800_100"", ""candidates"": 20, ""vector_rerank_top_n"": 2, ""rerank_threshold"": 0.1}",1.0,1.0,0.9583333333333334,0,19.03512812500412,24
 chosen_800_c20_n2_t01,hybrid_m3,it,"{""vectorstore_path"": ""../vectorstore_bge-m3_800_100"", ""candidates"": 20, ""vector_rerank_top_n"": 2, ""rerank_threshold"": 0.1}",0.9583333333333334,1.0,0.9166666666666666,0,19.64557642499858,24
+fixed_hybrid_m3,hybrid_m3,en,{},1.0,1.0,0.9583333333333334,0,8.853754837497641,24
+fixed_hybrid_m3,hybrid_m3,it,{},0.9583333333333334,1.0,0.9166666666666666,0,9.651133150000533,24
+fixed_hybrid_m3_nobm25,hybrid_m3,en,"{""bm25"": false}",1.0,1.0,0.9583333333333334,0,8.219456758338007,24
+fixed_hybrid_m3_nobm25,hybrid_m3,it,"{""bm25"": false}",0.9166666666666666,0.9583333333333334,0.8958333333333334,0,9.574861108337549,24
