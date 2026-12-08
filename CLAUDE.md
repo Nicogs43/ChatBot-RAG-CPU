@@ -29,7 +29,7 @@ cd bin
 uv run python create_vectordb.py [docs...] --splitter_name RecursiveCharacter --chunk_size 400 --chunk_overlap 50 --embedding_model BAAI/bge-small-en-v1.5 --vectorstore_path ../vectorstore_ov_400_50
 uv run python create_vectordb.py --embedding_model BAAI/bge-m3 --chunk_size 800 --chunk_overlap 100 --section-headers --vectorstore_path ../vectorstore_bge-m3_800_100   # hybrid_m3 index, ~10 min
 uv run python main.py [--model phi_int4]          # CLI chat loop, streams the answer (default phi_int4)
-uv run python main_gradio.py [--model qwen_0.5b] [--no-browser]  # Gradio UI on http://127.0.0.1:7860 (default config.default_model)
+uv run python main_gradio.py [--model qwen_0.5b] [--no-browser] [--port 7860]  # Gradio UI on http://127.0.0.1:7860 (default config.default_model; --port fails instead of moving to the next free port)
 uv run python test_SLMs.py [--models qwen_0.5b ...] [--output-dir DIR] [--questions CSV]  # answers the 25 eval questions with every (or the given) model -> data/<model>_data_with_answer.csv
 # main.py, main_gradio.py, test_SLMs.py, time_inference.py all take --profile baseline|hybrid_m3 (default config.default_retrieval_profile) and --match-language (system prompt asks to answer in the question's language)
 uv run python retrieval_bench.py --profiles baseline hybrid_m3 --langs en it [--set candidates=10 ...] [--tag NAME]  # retrieval only, no SLM -> data/retrieval_eval/

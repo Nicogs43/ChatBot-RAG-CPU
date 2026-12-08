@@ -91,8 +91,21 @@ function Install-App {
     Push-Location $staging
     try { Invoke-Native $UvExe @('sync', '--frozen', '--no-dev') }
     finally { Pop-Location }
+}
 
-    # Swap only now that the new copy is complete; on failure the old one is put back.
+function Install-Assets {
+    # With the new copy's Python and manifest, before the swap: if the download fails, the installed copy still has
+    # everything its own manifest needs. Models no longer listed are kept until the swap is done.
+    Write-Step 'Scarico modelli e documenti (circa 2 GB, può richiedere parecchi minuti)'
+    $staging = Join-Path $MC 'app.new'
+    Invoke-Native (Join-Path $staging '.venv\Scripts\python.exe') @(
+        (Join-Path $staging 'installer\fetch_assets.py'), '--data-root', $Data, '--no-prune')
+}
+
+function Switch-App {
+    # Swap only now that the new copy and its assets are complete; on failure the old one is put back.
+    Write-Step 'Sostituisco la versione precedente'
+    $staging = Join-Path $MC 'app.new'
     $old = Join-Path $MC 'app.old'
     if (Test-Path $old) { Remove-Item -Recurse -Force $old }
     if (Test-Path $App) { Rename-Item $App 'app.old' }
@@ -102,11 +115,8 @@ function Install-App {
         throw
     }
     if (Test-Path $old) { Remove-Item -Recurse -Force $old }
-}
-
-function Install-Assets {
-    Write-Step 'Scarico modelli e documenti (circa 2 GB, può richiedere parecchi minuti)'
-    Invoke-Native $Python @((Join-Path $App 'installer\fetch_assets.py'), '--data-root', $Data)
+    # Everything is in place: drop the models the new manifest no longer lists (no download).
+    Invoke-Native $Python @((Join-Path $App 'installer\fetch_assets.py'), '--data-root', $Data, '--skip-download')
 }
 
 function New-Shortcut([string]$Path, [string]$Target, [string]$Arguments, [string]$Icon, [int]$WindowStyle = 1) {
@@ -152,6 +162,7 @@ try {
     Install-Uv
     Install-App
     Install-Assets
+    Switch-App
     Install-Shortcuts
     Save-InstalledInfo
     Write-Host ''

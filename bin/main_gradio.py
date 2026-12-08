@@ -369,9 +369,10 @@ if __name__ == "__main__":
         help="Model loaded at start (it can be changed in the page)",
     )
     parser.add_argument("--no-browser", action="store_true", help="Do not open a browser tab at start")
+    parser.add_argument("--port", type=int, help="Serve on this port only (default: the first free one from 7860)")
     add_retrieval_arguments(parser)
     args = parser.parse_args()
     _profile, _match_language = args.profile, args.match_language
 
     load_model(args.model)
-    build_demo(models, args.model).launch(inbrowser=not args.no_browser, theme=theme, css=CSS)
+    build_demo(models, args.model).launch(inbrowser=not args.no_browser, server_port=args.port, theme=theme, css=CSS)

@@ -68,18 +68,31 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Download the MarineChat assets")
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, default=MANIFEST_PATH)
+    parser.add_argument(
+        "--no-prune",
+        action="store_true",
+        help="Keep the models the manifest no longer lists (the code that uses them has not been replaced yet)",
+    )
+    parser.add_argument(
+        "--skip-download",
+        action="store_true",
+        help="Only check that every asset is there and prune (run after the swap, the download was done before it)",
+    )
     args = parser.parse_args(argv)
     manifest = load_manifest(args.manifest)
     data_root = args.data_root.resolve()
     data_root.mkdir(parents=True, exist_ok=True)
 
-    print("Scarico modelli e documenti (può richiedere parecchi minuti)...", flush=True)
-    fetch(manifest, data_root)
+    if not args.skip_download:
+        print("Scarico modelli e documenti (può richiedere parecchi minuti)...", flush=True)
+        fetch(manifest, data_root, download=_snapshot_download)
     missing = missing_files(manifest, data_root)
     if missing:
         print("Download incompleto, rilancia l'installazione. Mancano:", *missing, sep="\n  ", file=sys.stderr)
         return 1
     ensure_layout(data_root)
+    if args.no_prune:
+        return 0
     for folder in prune_models(manifest, data_root):
         print(f"Rimosso il modello non più usato: {folder}")
     return 0

@@ -29,9 +29,9 @@ l'installazione non serve internet.
 | --- | --- |
 | `manifest.json` | repo HuggingFace degli asset, **revisione fissata** (hash del commit HF), modello consigliato, profilo, spazio richiesto, elenco degli asset |
 | `manifest.py` | lettura/scrittura del manifest |
-| `fetch_assets.py` | sul PC installato: scarica gli asset in `data\` (riprende i download interrotti), crea `documents\`, `cache\`, `.env`, rimuove i modelli non più nel manifest |
+| `fetch_assets.py` | sul PC installato: scarica gli asset in `data\` (riprende i download interrotti), crea `documents\`, `cache\`, `.env`, rimuove i modelli non più nel manifest. L'installer lo esegue due volte: con `--no-prune` dalla nuova copia prima di sostituire `app\` (se il download fallisce la versione installata resta intera), poi con `--skip-download` per la pulizia |
 | `publish_assets.py` | per lo sviluppatore: carica gli asset su HF in un solo commit e scrive l'hash nel manifest |
-| `launch.py` | avvia la chat offline; se è già aperta apre solo il browser |
+| `launch.py` | avvia la chat offline sulla porta fissa 7860 (`main_gradio.py --port`); un lock in `logs\chat.lock` impedisce una seconda copia, anche mentre il modello carica: il secondo doppio clic aspetta e apre solo il browser |
 | `build_installer.py` | crea `dist/MarineChat-Installer.zip` per una release |
 | `windows/install.ps1` | l'installer (i segnaposto `__...__` li riempie `build_installer.py`); rilanciato riprende da dove si era fermato |
 | `windows/update.ps1` | icona "Aggiorna MarineChat": se c'è una release più recente ne scarica l'installer e lo esegue con `-Quiet` |

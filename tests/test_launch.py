@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from launch import chat_env, gradio_command, is_running
+from launch import acquire_instance_lock, chat_env, gradio_command, is_running
 from manifest import Manifest
 
 
@@ -75,4 +75,17 @@ def test_gradio_command_keeps_paths_with_spaces_as_one_argument():
         "qwen_0.5b",
         "--profile",
         "hybrid_m3",
+        "--port",
+        "7860",
     ]
+
+
+def test_only_one_launcher_holds_the_instance_lock(tmp_path):
+    # Held by the launcher for its whole life, also while the model loads and nothing answers on the port yet.
+    first = acquire_instance_lock(tmp_path / "logs" / "chat.lock")
+    assert first is not None
+    assert acquire_instance_lock(tmp_path / "logs" / "chat.lock") is None
+    first.close()
+    again = acquire_instance_lock(tmp_path / "logs" / "chat.lock")
+    assert again is not None
+    again.close()

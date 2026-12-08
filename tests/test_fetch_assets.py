@@ -111,3 +111,57 @@ def test_ensure_layout_keeps_an_existing_env(tmp_path):
     assert (tmp_path / ".env").read_text() == "KEY=1"
     assert (tmp_path / "documents").is_dir()
     assert (tmp_path / "cache").is_dir()
+
+
+def run_main(tmp_path, monkeypatch, *extra):
+    import fetch_assets
+    from manifest import save_manifest
+
+    manifest_path = tmp_path / "manifest.json"
+    save_manifest(make_manifest(), manifest_path)
+    monkeypatch.setattr(fetch_assets, "_snapshot_download", FakeDownload(make_manifest()))
+    old = tmp_path / "data/model/Qwen/Old"
+    old.mkdir(parents=True)
+    (old / "openvino_model.xml").write_text("x")
+    code = fetch_assets.main(["--data-root", str(tmp_path / "data"), "--manifest", str(manifest_path), *extra])
+    return code, old
+
+
+def test_main_prunes_old_models_by_default(tmp_path, monkeypatch):
+    code, old = run_main(tmp_path, monkeypatch)
+    assert code == 0
+    assert not old.exists()
+
+
+def test_main_no_prune_keeps_old_models(tmp_path, monkeypatch):
+    # install.ps1 downloads the new assets before swapping app\, while the old code may still need the old model
+    code, old = run_main(tmp_path, monkeypatch, "--no-prune")
+    assert code == 0
+    assert old.exists()
+    assert (tmp_path / "data" / MODEL / "openvino_model.xml").exists()
+
+
+def test_main_skip_download_only_checks_and_prunes(tmp_path, monkeypatch):
+    # after the swap: everything was downloaded already, so nothing goes to the network
+    code, old = run_main(tmp_path, monkeypatch, "--no-prune")
+    download = FakeDownload(make_manifest())
+    import fetch_assets
+
+    monkeypatch.setattr(fetch_assets, "_snapshot_download", download)
+    code = fetch_assets.main(
+        ["--data-root", str(tmp_path / "data"), "--manifest", str(tmp_path / "manifest.json"), "--skip-download"]
+    )
+    assert code == 0
+    assert download.calls == []
+    assert not old.exists()
+
+
+def test_main_skip_download_fails_if_assets_are_missing(tmp_path, monkeypatch):
+    import fetch_assets
+    from manifest import save_manifest
+
+    save_manifest(make_manifest(), tmp_path / "manifest.json")
+    code = fetch_assets.main(
+        ["--data-root", str(tmp_path / "data"), "--manifest", str(tmp_path / "manifest.json"), "--skip-download"]
+    )
+    assert code == 1

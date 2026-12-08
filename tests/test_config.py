@@ -116,3 +116,13 @@ def test_without_data_root_everything_stays_in_the_repo():
 
 def test_model_label_works_with_a_data_root(installed_config):
     assert installed_config.model_label("phi_int4") == "Phi-3.5-mini-instruct (int4)"
+
+
+def test_installed_config_restores_the_shared_objects_afterwards(installed_config):
+    assert installed_config.INSTALLED  # the next test checks what the fixture leaves behind
+
+
+def test_modules_still_share_configs_objects_after_a_reload():
+    import retrieval
+
+    assert retrieval.retrieval_profiles is config.retrieval_profiles

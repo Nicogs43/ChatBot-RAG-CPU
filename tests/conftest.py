@@ -109,7 +109,9 @@ def installed_config(tmp_path, monkeypatch):
 
     import config
 
+    # Other modules did `from config import ...`: put the original objects back afterwards, so they still share them.
+    original = dict(vars(config))
     monkeypatch.setenv("MARINECHAT_DATA", str(tmp_path))
     yield importlib.reload(config)
-    monkeypatch.delenv("MARINECHAT_DATA")
-    importlib.reload(config)
+    vars(config).clear()
+    vars(config).update(original)
