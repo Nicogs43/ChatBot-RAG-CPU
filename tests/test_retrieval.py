@@ -43,3 +43,14 @@ def test_overrides_do_not_modify_the_shared_profile(tmp_path):
     with pytest.raises(FileNotFoundError):
         retrieval.load_retriever("hybrid_m3", overrides={"candidates": 99, "vectorstore_path": str(tmp_path / "x")})
     assert config.retrieval_profiles["hybrid_m3"] == before
+
+
+def test_missing_index_hint_rebuilds_the_profile_index(tmp_path):
+    missing = tmp_path / "vectorstore_missing"
+    with pytest.raises(FileNotFoundError) as error:
+        retrieval.load_retriever("hybrid_m3", overrides={"vectorstore_path": str(missing)})
+    assert "--chunk_size 800 --chunk_overlap 100 --section-headers" in str(error.value)
+    with pytest.raises(FileNotFoundError) as error:
+        retrieval.load_retriever("baseline", overrides={"vectorstore_path": str(missing)})
+    assert "--chunk_size 400 --chunk_overlap 50" in str(error.value)
+    assert "--section-headers" not in str(error.value)

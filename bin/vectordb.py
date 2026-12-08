@@ -221,6 +221,17 @@ def build_bm25(docs: list[Document], k: int) -> BM25Retriever:
     return BM25Retriever.from_documents(docs, preprocess_func=bm25_tokenize, k=k)
 
 
+def bm25_search(bm25: BM25Retriever, question: str, k: int) -> list[Document]:
+    """The k chunks with the highest BM25 score, only among those sharing at least one term with the question.
+
+    BM25Retriever.invoke always returns k chunks: when few match, it fills the rest with zero-score chunks
+    (the last ones of the corpus), which reciprocal rank fusion would then rank like real hits.
+    """
+    scores = bm25.vectorizer.get_scores(bm25_tokenize(question))
+    ranked = sorted((i for i, score in enumerate(scores) if score > 0), key=lambda i: scores[i], reverse=True)
+    return [bm25.docs[i] for i in ranked[:k]]
+
+
 def reciprocal_rank_fusion(rankings: list[list[Document]], rrf_k: int = 60, limit: int | None = None) -> list[Document]:
     """Merge rankings by summing 1 / (rrf_k + rank) (rank from 1). The same chunk (same text) found by
     several rankings counts once and keeps the first copy seen; ties keep the order of first appearance."""
@@ -252,9 +263,8 @@ def hybrid_search(
     A question with no usable keyword (e.g. "?") uses the vector search alone.
     """
     rankings = [vector_index.similarity_search(question, k=candidates)]
-    if bm25 is not None and bm25_tokenize(question):
-        bm25.k = candidates
-        rankings.append(bm25.invoke(question))
+    if bm25 is not None:
+        rankings.append(bm25_search(bm25, question, k=candidates))
     fused = reciprocal_rank_fusion(rankings, rrf_k=rrf_k, limit=candidates)
     if reranker is None:
         return RetrievalResult(candidates=fused, final=fused[:vector_rerank_top_n])

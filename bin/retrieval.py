@@ -19,7 +19,17 @@ from vectordb import (
 logger = logging.getLogger(__name__)
 
 # Profile keys that describe how to load the pipeline, not how to search.
-_LOAD_KEYS = ("vectorstore_path", "embedding_model_id", "query_instruction", "hybrid", "bm25")
+# Keys that say how to load (or build) the index, not how to search it.
+_LOAD_KEYS = (
+    "vectorstore_path",
+    "embedding_model_id",
+    "query_instruction",
+    "hybrid",
+    "bm25",
+    "chunk_size",
+    "chunk_overlap",
+    "section_headers",
+)
 
 
 class Retriever:
@@ -57,7 +67,9 @@ def load_retriever(
     if not path.is_dir():
         raise FileNotFoundError(
             f"Index of the '{profile_name}' profile not found: {path}. Build it with bin/create_vectordb.py "
-            f"(--embedding_model {profile['embedding_model_id']} --vectorstore_path {path})."
+            f"(--embedding_model {profile['embedding_model_id']} --chunk_size {profile['chunk_size']} "
+            f"--chunk_overlap {profile['chunk_overlap']}{' --section-headers' if profile['section_headers'] else ''} "
+            f"--vectorstore_path {path})."
         )
     logger.info("Loading vectorstore from %s", path)
     try:

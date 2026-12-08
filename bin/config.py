@@ -19,6 +19,9 @@ embedding_models_dir = ROOT / "models"  # download_embedding_model.py exports he
 retrieval_profiles = {
     "baseline": dict(
         vectorstore_path=str(ROOT / "vectorstore_ov_400_50"),
+        chunk_size=400,  # chunk_size, chunk_overlap and section_headers: how the index was built (create_vectordb.py)
+        chunk_overlap=50,
+        section_headers=False,
         embedding_model_id="BAAI/bge-small-en-v1.5",
         query_instruction=None,  # keep OpenVINOBgeEmbeddings' default English instruction
         hybrid=False,
@@ -28,7 +31,10 @@ retrieval_profiles = {
         score_threshold=0.6,
     ),
     "hybrid_m3": dict(
-        vectorstore_path=str(ROOT / "vectorstore_bge-m3_800_100"),  # chunk_size 800, overlap 100, section headers
+        vectorstore_path=str(ROOT / "vectorstore_bge-m3_800_100"),
+        chunk_size=800,
+        chunk_overlap=100,
+        section_headers=True,
         embedding_model_id="BAAI/bge-m3",
         query_instruction="",  # bge-m3 needs no query instruction
         hybrid=True,

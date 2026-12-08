@@ -160,3 +160,19 @@ def test_baseline_search_exposes_candidates(index):
     )
     assert len(result.candidates) == 4
     assert len(result.final) == 2
+
+
+def test_bm25_returns_only_chunks_that_match_a_term(ports):
+    documents, _ = ports
+    bm25 = vectordb.build_bm25(documents, k=5)
+    assert vectordb.bm25_search(bm25, "Chioggia", k=5) == [documents[17]]
+    assert vectordb.bm25_search(bm25, "qual vento", k=5) == []
+
+
+def test_hybrid_ignores_bm25_when_no_term_matches(ports):
+    documents, index = ports
+    question = "qual vento"
+    result = vectordb.hybrid_search(index, question, bm25=vectordb.build_bm25(documents, k=4), candidates=4)
+    assert [d.page_content for d in result.candidates] == [
+        d.page_content for d in index.similarity_search(question, k=4)
+    ]
