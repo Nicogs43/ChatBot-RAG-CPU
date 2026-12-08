@@ -28,7 +28,7 @@ retrieval_profiles = {
         score_threshold=0.6,
     ),
     "hybrid_m3": dict(
-        vectorstore_path=str(ROOT / "vectorstore_bge-m3_400_50"),
+        vectorstore_path=str(ROOT / "vectorstore_bge-m3_800_100"),  # chunk_size 800, overlap 100, section headers
         embedding_model_id="BAAI/bge-m3",
         query_instruction="",  # bge-m3 needs no query instruction
         hybrid=True,
@@ -36,7 +36,7 @@ retrieval_profiles = {
         candidates=20,
         rrf_k=60,
         vector_rerank_top_n=2,
-        rerank_threshold=0.0,
+        rerank_threshold=0.1,  # calibrated on data/retrieval_eval (see its README)
     ),
 }
 default_retrieval_profile = "baseline"

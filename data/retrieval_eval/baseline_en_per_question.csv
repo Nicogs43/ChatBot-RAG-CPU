@@ -1,0 +1,25 @@
+question_index,question,hit_final,hit_candidates,reciprocal_rank,empty,seconds,gold_pages,final_pages,final_places,final_scores,candidate_pages
+0,What are the typical winds in Genoa ?,False,False,0.0,False,1.3923767000087537,11,0;94,None;None,0.708;0.013,133;74;94;200;0
+1,What is the depth of the sea in the port of Alassio ?,False,False,0.0,False,0.3474019000423141,3,49;67,None;None,0.051;0.011,67;49
+2,What is the VHF channel of the port of imperia ?,True,True,1.0,False,1.2547794000129215,2;3,2;3,None;None,0.914;0.845,2;129;3;26;76
+3,Where is situated the Golfo Marconi ?,True,True,1.0,False,0.23825250001391396,18,18,None,0.985,18
+4,Can you tell me the email address of the port of Ischia ?,True,True,1.0,False,0.8442170000053011,105,105;27,None;None,0.925;0.003,105;27;214;121;214
+5,"Can you illustrate how one should enter the port of Genoa, what instructions should I follow and what should I watch out for ?",False,False,0.0,False,0.2895631000283174,11;15;17;18,81;83,None;None,0.012;0.004,81;83
+6,What is the intesity of the tides in the port of Ancona ?,True,True,1.0,False,0.19337260001339018,234,234;46,None;None,0.011;0.002,234;46
+7,What are the main dangers in the port of Naples ?,False,False,0.0,True,0.009121100010816008,113,,,,
+8,What winds are sheltered from in the harbor of Otranto ?,True,True,0.5,False,0.20772700000088662,209,170;209,None;None,0.879;0.768,209;170
+9,Is it possible to land on the island of Pianosa in the Tremiti Islands?,False,False,0.0,True,0.00928959995508194,228,,,,
+10,What are the prominent landmarks to identify Capo Mele from the sea?,False,False,0.0,False,0.12859030003892258,3,173,None,0.003,173
+11,Where can I anchor near the port of San remo ?,False,False,0.0,False,0.4676062999642454,1,138;26,None;None,0.029;0.011,138;183;267;26;112
+12,Please can you describe the port of Carloforte ?,True,True,1.0,False,0.1038391999900341,81,81,None,0.733,81
+13,Is there a VHF channel to contact for information about the passage of the Strait of Messina ?,True,True,0.5,False,0.5592431000550278,130;182,129;182,None;None,0.954;0.924,129;132;182;182;76
+14,To what winds is the port of Trapani exposed ?,True,True,1.0,False,0.2039887999999337,151,151;119,None;None,0.704;0.387,151;119
+15,What is the marrobbio phenomenon ?,False,False,0.0,True,0.007371200015768409,143;154;162,,,,
+16,What is the maximum vessel size that can be accommodated at the port of San Remo?,False,False,0.0,False,0.7511131999781355,1,114;153,None;None,0.467;0.442,235;103;114;120;153
+17,What are the navigational hazards near the island of Giglio in the Tuscan Archipelago?,False,False,0.0,True,0.009265600005164742,43,,,,
+18,What are the possible dangers in entering the port of Civitavecchia at night ?,True,True,1.0,False,0.1480269000167027,97,97,None,0.921,97
+20,What currents are there in the port of Chioggia ?,False,False,0.0,True,0.011807499977294356,247,,,,
+21,What is the draught depth in the port of Rimini ?,True,True,1.0,False,0.10376690002158284,238,238,None,0.949,238
+22,Is the roadstead in Portoferraio Bay safe for anchorage?,False,False,0.0,False,0.0991789999534376,42,196,None,0.205,196
+23,What prohibitions exist in the Portofino Marine Nature Reserve ?,False,False,0.0,False,0.4608575999736786,19,21;70,None;None,0.725;0.460,21;228;70;129;118
+24,On which side of the port of La Spezia is the naval base located?,True,True,1.0,False,0.10902619996340945,22,22,None,0.720,22

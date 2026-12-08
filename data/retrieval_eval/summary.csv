@@ -1,0 +1,23 @@
+tag,profile,lang,overrides,hit_at_final,recall_at_candidates,mrr,n_empty,mean_seconds,n_questions
+baseline,baseline,en,{},0.4583333333333333,0.4583333333333333,0.4166666666666667,5,0.33124094583520974,24
+baseline,baseline,it,{},0.20833333333333334,0.20833333333333334,0.20833333333333334,19,0.10831318331959967,24
+hybrid_m3_default,hybrid_m3,en,{},0.9166666666666666,1.0,0.8541666666666666,0,5.514794004171563,24
+hybrid_m3_default,hybrid_m3,it,{},0.875,1.0,0.8333333333333334,0,5.860577754169451,24
+g400_c10,hybrid_m3,en,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 10}",0.9583333333333334,1.0,0.8680555555555555,0,3.2514168541626227,24
+g400_c10,hybrid_m3,it,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 10}",0.9166666666666666,0.9583333333333334,0.8472222222222222,0,2.93280234583411,24
+g800_c10,hybrid_m3,en,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 10, ""vectorstore_path"": ""../vectorstore_bge-m3_800_100""}",1.0,1.0,1.0,0,3.958970958335461,24
+g800_c10,hybrid_m3,it,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 10, ""vectorstore_path"": ""../vectorstore_bge-m3_800_100""}",0.9583333333333334,1.0,0.8819444444444445,0,3.940168437501901,24
+g400_c20,hybrid_m3,en,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 20}",0.9166666666666666,1.0,0.8541666666666666,0,3.999843345819196,24
+g400_c20,hybrid_m3,it,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 20}",0.9166666666666666,1.0,0.8472222222222222,0,3.733322133339243,24
+g800_c20,hybrid_m3,en,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 20, ""vectorstore_path"": ""../vectorstore_bge-m3_800_100""}",1.0,1.0,0.9583333333333334,0,6.995449412502542,24
+g800_c20,hybrid_m3,it,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 20, ""vectorstore_path"": ""../vectorstore_bge-m3_800_100""}",0.9583333333333334,1.0,0.9166666666666666,0,7.021624695839516,24
+g400_c30,hybrid_m3,en,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 30}",0.9166666666666666,1.0,0.8541666666666666,0,6.103986254163222,24
+g400_c30,hybrid_m3,it,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 30}",0.9583333333333334,1.0,0.8680555555555555,0,5.656571504167611,24
+g800_c30,hybrid_m3,en,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 30, ""vectorstore_path"": ""../vectorstore_bge-m3_800_100""}",1.0,1.0,0.9583333333333334,0,12.105346083337887,24
+g800_c30,hybrid_m3,it,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 30, ""vectorstore_path"": ""../vectorstore_bge-m3_800_100""}",0.9583333333333334,1.0,0.9166666666666666,0,17.357386429170827,24
+g400_c20_nobm25,hybrid_m3,en,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 20, ""bm25"": false}",0.9583333333333334,1.0,0.8680555555555555,0,7.87728944165671,24
+g400_c20_nobm25,hybrid_m3,it,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 20, ""bm25"": false}",0.9166666666666666,0.9166666666666666,0.8472222222222222,0,10.01696449999387,24
+g400nh_c20,hybrid_m3,en,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 20, ""vectorstore_path"": ""../vectorstore_bge-m3_400_50_noheaders""}",0.7083333333333334,0.9583333333333334,0.638888888888889,0,6.807296666663508,24
+g400nh_c20,hybrid_m3,it,"{""vector_rerank_top_n"": 3, ""rerank_threshold"": 0.0, ""candidates"": 20, ""vectorstore_path"": ""../vectorstore_bge-m3_400_50_noheaders""}",0.7916666666666666,1.0,0.75,0,7.165189916675445,24
+chosen_800_c20_n2_t01,hybrid_m3,en,"{""vectorstore_path"": ""../vectorstore_bge-m3_800_100"", ""candidates"": 20, ""vector_rerank_top_n"": 2, ""rerank_threshold"": 0.1}",1.0,1.0,0.9583333333333334,0,19.03512812500412,24
+chosen_800_c20_n2_t01,hybrid_m3,it,"{""vectorstore_path"": ""../vectorstore_bge-m3_800_100"", ""candidates"": 20, ""vector_rerank_top_n"": 2, ""rerank_threshold"": 0.1}",0.9583333333333334,1.0,0.9166666666666666,0,19.64557642499858,24
