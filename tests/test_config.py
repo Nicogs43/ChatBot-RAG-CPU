@@ -61,3 +61,33 @@ def test_available_models_includes_vision_language_exports(tmp_path, monkeypatch
 
 def test_qwen3_5_label_shows_precision():
     assert config.model_label("qwen3.5_0.8b") == "Qwen3.5-0.8B (fp16)"
+
+
+def test_baseline_profile_matches_the_thesis_settings():
+    baseline = config.retrieval_profiles["baseline"]
+    assert baseline["vectorstore_path"] == str(config.ROOT / "vectorstore_ov_400_50")
+    assert baseline["embedding_model_id"] == "BAAI/bge-small-en-v1.5"
+    assert baseline["query_instruction"] is None
+    assert baseline["hybrid"] is False
+    expected = dict(
+        search_method="similarity_score_threshold", vector_search_top_k=5, vector_rerank_top_n=2, score_threshold=0.6
+    )
+    assert {key: baseline[key] for key in expected} == expected
+    assert config.retrieval_config == expected
+
+
+def test_default_profile_is_baseline():
+    assert config.default_retrieval_profile == "baseline"
+
+
+def test_every_profile_has_index_and_embedder():
+    for name, profile in config.retrieval_profiles.items():
+        for key in ("vectorstore_path", "embedding_model_id", "hybrid"):
+            assert key in profile, (name, key)
+
+
+def test_hybrid_profile_uses_bge_m3_without_query_instruction():
+    hybrid = config.retrieval_profiles["hybrid_m3"]
+    assert hybrid["embedding_model_id"] == "BAAI/bge-m3"
+    assert hybrid["query_instruction"] == ""
+    assert hybrid["hybrid"] is True

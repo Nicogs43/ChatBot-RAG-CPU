@@ -27,10 +27,14 @@ TEXT_SPLITERS = {
 LOADERS = {".pdf": (PyPDFLoader, {})}  # can be also used PyPDFium2  for pdf loading seems more faster
 
 
-def load_ov_embedding_model(model_name_or_path: str = embedding_model_id) -> OpenVINOBgeEmbeddings:
+def load_ov_embedding_model(
+    model_name_or_path: str = embedding_model_id, query_instruction: str | None = None
+) -> OpenVINOBgeEmbeddings:
     """
     Args:
         model_name_or_path (str): HF id or local folder of the embedding model.
+        query_instruction (str | None): text put before every query. None keeps the class default
+            (the English BGE instruction); "" for models that need none, such as bge-m3.
     Returns:
         OpenVINOBgeEmbeddings: The loaded model.
 
@@ -46,13 +50,15 @@ def load_ov_embedding_model(model_name_or_path: str = embedding_model_id) -> Ope
             "No local OpenVINO export of %s: converting it now. Run download_embedding_model.py once to skip this.",
             model_name_or_path,
         )
+    extra = {} if query_instruction is None else {"query_instruction": query_instruction}
     try:
         logger.info("Loading openvino embedding model from %s", model_name_or_path)
-        return OpenVINOBgeEmbeddings(  # using this class has the right value for query_instruction for bge models
+        return OpenVINOBgeEmbeddings(  # CLS pooling, and the BGE query instruction unless overridden
             model_name_or_path=model_name_or_path,
             model_kwargs={"device": "CPU"},
             encode_kwargs={"mean_pooling": False, "normalize_embeddings": True, "batch_size": 4},
             show_progress=True,
+            **extra,
         )
     except Exception as e:
         raise ValueError(f"Error loading openvino embedding model: {e}") from e

@@ -63,3 +63,14 @@ def test_embedding_falls_back_to_the_hub_id_without_a_local_export(tmp_path, mon
     monkeypatch.setattr(vectordb, "OpenVINOBgeEmbeddings", lambda **kwargs: loaded.update(kwargs) or "embedder")
     vectordb.load_ov_embedding_model("BAAI/bge-small-en-v1.5")
     assert loaded["model_name_or_path"] == "BAAI/bge-small-en-v1.5"
+
+
+def test_query_instruction_is_passed_only_when_given(tmp_path, monkeypatch):
+    monkeypatch.setattr(vectordb, "embedding_models_dir", tmp_path)
+    loaded = {}
+    monkeypatch.setattr(vectordb, "OpenVINOBgeEmbeddings", lambda **kwargs: loaded.update(kwargs) or "embedder")
+    vectordb.load_ov_embedding_model("BAAI/bge-m3", query_instruction="")
+    assert loaded["query_instruction"] == ""
+    loaded.clear()
+    vectordb.load_ov_embedding_model("BAAI/bge-small-en-v1.5")
+    assert "query_instruction" not in loaded

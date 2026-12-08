@@ -5,13 +5,45 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 INFERENCE_TIME_DIR = DATA_DIR / "inference_time"
 QUESTIONS_PATH = DATA_DIR / "questions_ground_truths_25.csv"
+QUESTIONS_IT_PATH = DATA_DIR / "questions_ground_truths_25_it.csv"
+RETRIEVAL_EVAL_DIR = DATA_DIR / "retrieval_eval"
 
-vectorstore_path = str(ROOT / "vectorstore_ov_400_50")
 pdf_path = str(ROOT / "samples" / "Ports_chapters_10_to_20.pdf")
-
-# The embedding model used to query FAISS must match the one used to build it.
-embedding_model_id = "BAAI/bge-small-en-v1.5"
 embedding_models_dir = ROOT / "models"  # download_embedding_model.py exports here
+
+# Retrieval pipelines. Each profile names its FAISS index and the embedding model that built it
+# (the two must match), plus its search parameters.
+# - baseline: the thesis pipeline (English-only bge-small, vector search with a similarity threshold, reranker).
+# - hybrid_m3: multilingual bge-m3 on chunks prefixed with their section; BM25 and vector search fused with
+#   reciprocal rank fusion; reranker with a threshold on its relevance score.
+retrieval_profiles = {
+    "baseline": dict(
+        vectorstore_path=str(ROOT / "vectorstore_ov_400_50"),
+        embedding_model_id="BAAI/bge-small-en-v1.5",
+        query_instruction=None,  # keep OpenVINOBgeEmbeddings' default English instruction
+        hybrid=False,
+        search_method="similarity_score_threshold",
+        vector_search_top_k=5,
+        vector_rerank_top_n=2,
+        score_threshold=0.6,
+    ),
+    "hybrid_m3": dict(
+        vectorstore_path=str(ROOT / "vectorstore_bge-m3_400_50"),
+        embedding_model_id="BAAI/bge-m3",
+        query_instruction="",  # bge-m3 needs no query instruction
+        hybrid=True,
+        bm25=True,
+        candidates=20,
+        rrf_k=60,
+        vector_rerank_top_n=2,
+        rerank_threshold=0.0,
+    ),
+}
+default_retrieval_profile = "baseline"
+
+# The baseline profile under its historical names.
+vectorstore_path = retrieval_profiles["baseline"]["vectorstore_path"]
+embedding_model_id = retrieval_profiles["baseline"]["embedding_model_id"]
 reranker_path = str(ROOT / "reranker" / "bge-reranker-v2-m3_quantized")
 
 DEFAULT_RAG_PROMPT = """\
@@ -42,12 +74,13 @@ generation_kwargs = dict(
     repetition_penalty=1.1,
 )
 
-retrieval_config = dict(
-    search_method="similarity_score_threshold",
-    vector_search_top_k=5,
-    vector_rerank_top_n=2,
-    score_threshold=0.6,
-)
+retrieval_config = {
+    key: retrieval_profiles["baseline"][key]
+    for key in ("search_method", "vector_search_top_k", "vector_rerank_top_n", "score_threshold")
+}
+
+# Added to the system prompt with --match-language, so that Italian questions get Italian answers.
+LANGUAGE_INSTRUCTION = "Always answer in the same language as the question."
 
 
 def _model(relative_path: str, system_prompt: str) -> dict:
