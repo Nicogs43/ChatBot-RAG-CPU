@@ -1,0 +1,2 @@
+model,initialization_time,init_proc_rss_mb_before,init_proc_rss_mb_after,init_proc_rss_mb_delta,init_proc_private_mb_before,init_proc_private_mb_after,init_proc_private_mb_delta,init_sys_percent_before,init_sys_percent_after,init_sys_used_mb_before,init_sys_used_mb_after
+qwen_0.5b,2.0926752000232227,1154.0,1259.21,105.21,5035.76,5140.88,105.12,72.3,72.8,11340.41,11428.31

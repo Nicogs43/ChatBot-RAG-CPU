@@ -1,0 +1,15 @@
+{
+  "qwen_0.5b": {
+    "source": "data\\retrieval_hybrid_m3\\it\\hybrid_m3\\qwen_0.5b_data_with_answer.csv",
+    "date": "2026-12-08",
+    "provider": "together",
+    "judge": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "judge_reasoning": false,
+    "embeddings": "BAAI/bge-base-en-v1.5",
+    "runs": 3,
+    "questions": 25,
+    "input_tokens": 697682,
+    "output_tokens": 161286,
+    "estimated_cost_usd": 0.4028
+  }
+}

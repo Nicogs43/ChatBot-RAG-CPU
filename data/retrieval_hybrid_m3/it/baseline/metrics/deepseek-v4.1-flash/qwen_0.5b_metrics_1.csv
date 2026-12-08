@@ -1,0 +1,174 @@
+question_index,user_input,retrieved_contexts,response,reference,llm_context_precision_without_reference,context_recall,factual_correctness,faithfulness,answer_relevancy,semantic_similarity
+1,Quali sono i venti tipici a Genova?,[''],"Genova, la capitale di Lazio, è una città molto popolare e interessante per le attività marittime e portuali. Diverse tra le forti e notevoli tendenze del mondo marino, Genova ha un grande potere nel raccogliere merci e far parte delle operazioni di mercato di luogo. Inoltre, la città ospita diversi porti che sono importante per l'attività marittima e la navigazione.
+
+La vera e propria storia della città, invece, ha più a che fare con il suo nome originario. Genova si trova sull'Isola di Capri, vicina all'isola d'Italia, dove l'antica città era la sede dell'Egitto di Gabriele II d'Austria. Questo, il quale è stato considerato la città più popolosa e bellissima dell'Europa, fu la base di genere della città che adesso chiamiamo Genova.
+
+In generale, Genova non ha mai avuto un vento simile al suo nome ""genovese"", ma probabilmente si tratta di una situazione speciale o di un fenomeno naturale di particolare natura. Il vento tipico di Genova potrebbe essere di natura temporale, indipendentemente dalle circostanze marine o dall'esplorazione popolare, ma può essere compreso come una combinazione degli acronimi ""genovese"" e ""giovane"".","I venti tipici a Genova sono, d'inverno, da N (tramontana) a NW, mentre d'estate soffiano da SE (scirocco) e da SW (libeccio).",0.0,0.0,0.0,0.0,0.45775547793778965,0.6279590628303582
+2,Qual è la profondità del fondale nel porto di Alassio?,[''],La profondità del fondale nel porto di Alassio è circa 13 m (43 ft).,La profondità media nel porto di Alassio è di 4 m.,0.0,0.0,0.0,0.0,0.9999999999993755,0.7615826987361078
+3,Qual è il canale VHF del porto di Imperia?,"['LAT 0.0m\nNote:  Predicted heights are in meters\nabove the charted datum.Imperia—Contact  Information\nHarbormaster\nVHF VHF channels 12 and 16\nTelephone 39-0183-66061\nFacsimile 39-0183-652-224\nE-mail cpimperia@mit.gov.it\nWeb site http://www.guardiacostiera.gov.it/imperia\nBerthing\nVHF VHF channels 12 and 16\nTelephone 39-0198-50688\nFacsimile 39-0198-488-075', 'passage through Canale di San Pietro. Pilots for the canal areprovided by Porto di Sant Antioco. The port can be contacted\non VHF channel 11 or 16.\n12.47Vessels must contact the port authorities on VHF channel 16\nprior to entering or leaving the port. Departing vessels have the\nright-of-way over vessels entering the port. There is a speed\nlimit of 3 knots in the harbor.']",Il canale VHF del porto di Imperia è VHF VHF channel 16.,Nel porto di Imperia ci sono due canali VHF: 12 e 16.,0.9999999999,1.0,0.0,1.0,0.9999999999996788,0.9049541296822927
+4,Dove si trova il Golfo Marconi?,"[""Golfo Marconi\n10.20 Golfo Marconi (44°18'N., 9°15'E.) is entered be-\ntween Punta di Portofino and Chiavari, a town, 4.5 miles ENE.\nIt extends 2.7 miles NNW to Rapallo, at the head, and is con-\nsidered to be the most picturesqu e in the Italian rivieras. The W\nside of the gulf, which has many small bays, offers good shel-\nter from winds from the S through N. However, the NE side of""]","Golfo Marconi is located between Punta di Portofino and Chiavari, at latitude 44°N and longitude 9°E. It spans approximately 2.7 miles west-northwest to Rapallo, with the eastern shore being relatively sheltered by large bays on the opposite side of the water's edge.","Il Golfo Marconi si trova tra Portofino e Chiavari, lungo la Riviera ligure di Levante.",0.9999999999,1.0,0.29,0.6,0.819985283944049,0.6968576326604665
+5,Mi dici l'indirizzo email del porto di Ischia?,['Porto d’Ischia—Contact Information\nPort\nVHF VHF channels 13 and 16\nTelephone 39-081-507-2801\nFacsimile 39-081-507-2850\nE-mailucischia@mit.gov.it\nischia@guardiacostiera.gov.it'],"Il porto di Ischia ha un sito web che è disponibile su questi link:
+
+1. **E-mail**: **ischia@guardiacostiera.gov.it**
+   - Questo è il messaggio diretto all'indirizzo email del porto.
+
+2. **Website**: [Porto di Ischia](https://www.ischiaporti.it/)
+   - Questa è la pagina web esatta e reliable per le informazioni sullo porto.
+
+L'email fornito è corretto e può essere utilizzato per contattare i responsabili della sicurezza dell'isola.",L'email del porto di Ischia è ischia@guardiacostiera.it,0.9999999999,0.0,0.0,0.2857142857142857,0.8022002578505631,0.8520831556213928
+6,Come si entra nel porto di Genova? Quali istruzioni devo seguire e a cosa devo fare attenzione?,[''],"In Genova, si entra nel porto attraverso il ponte di San Siro (Porta San Siro). Questo è un strada per gli strumenti navigabili che permette l'entrata del paese. Quando si entra nel porto, la procedura di ingresso richiede alcuni passaggi che devono essere seguiti attentamente per garantire il rispetto delle normative maritime.
+
+1. **Inserimento di identificativo**: Si dovrà inserire un documento di identifica o un permesso di accesso se lo trovi presente.
+
+2. **Eseguiamento della verifica di sicurezza**: La prima opera di verifica consiste nell'eseguire una serie di verifica sull'identità dei responsabili dell'essere entrato nel porto.
+
+3. **Risoluzione dell'accetta**: Dopo aver completato i passaggi precedenti, si deve risolvere l'accetta, che potrebbe includere il pagamento di un imposto o altre tasse.
+
+4. **Entrare nel porto**: Una volta risolto l'accetta, si entra nel porto attraverso il ponte di San Siro.
+
+5. **Procedura di ingresso sul ponte di San Siro**: Dopo essere entrate nel porto, si va incontro al ponte di San Siro, dove è possibile aprirsi il porto.
+
+6. **Seguenza dei passaggi sul ponte di San Siro**: Questo può include di partecipare a processi di trasporto, riscoprire le zone protette, ecc., in base alle leggi locali.
+
+7. **Svolglio delle operazioni sul ponte di San Siro**: Ogni momento che si arriva al punto di ingresso, si esegue una serie di operazioni per prevenire accidenti o imprevisti durante l'ingresso.
+
+8. **Risoluzione del controllo di sicurezza**: Dopo essersi conclusi tutti i passaggi necessari, viene risolta la sicurezza di un controllo di sicurezza.
+
+Per guadagno meglio, consiglio di controllare attentamente il documento di identifica o il permesso di accesso per l'ingresso nel porto di Genova.","Per entrare nel porto di Genova bisogna procedere a velocità moderata, usare gli ingressi riservati alle imbarcazioni da diporto e tenere d'occhio il movimento delle navi più grandi di ogni tipo, trattandosi di un porto molto grande. Se possibile, contattare prima gli uffici del porto.",0.0,0.0,0.0,0.0,0.8659839082061173,0.7587750634925081
+7,Quanto sono forti le maree nel porto di Ancona?,[''],"The strength of the harbors at Ancona varies from year to year due to factors such as weather conditions, ship traffic, and local events. However, generally speaking, Ancona's ports are considered strong enough to accommodate large vessels during periods when sea traffic increases.","Le maree nel porto di Ancona sono in genere trascurabili, solo 0,5 m, e arrivano al massimo a 0,9 m quando soffia forte il vento da N (bora).",0.0,0.0,0.0,0.0,0.6552347936435553,0.5635105953004039
+8,Quali sono i pericoli principali nel porto di Napoli?,[''],"Napoli è un importante porto italiano situato sulla costa meridionale dell'Italia. I principali pericoli e disastri associati al suo ciclo di navigazione include:
+
+1. Oceano Mediterraneo: La zona più vicina a Napoli è frequentemente spesso incerta e può essere difficile da navigare.
+
+2. Rinforzi marinari: Sulla sottosola del Mediterraneo, ci sono regolarmente eventi di rifiuto di forti oceani, che possono causare numerosi incidenti.
+
+3. Navigazione da mare: Il porto presenta difficoltà nella navigazione da mare durante il caldo e nelle tempeste.
+
+4. Contenuti nautici: Le zone meno sicure della città possono contenere materiale pericoloso come l'alcool o le piume di bambino.
+
+5. Etnica: Sulle cime del Monte Diocleso, si trova un'isola con problemi di sicurezza e corso di gennaio.
+
+6. Città vicine: La città di Messina può avere rischi simili alla sua distanza dal porto di Napoli.
+
+7. Altezze: L'altitudine del territorio inizialmente è una delle sue caratteristiche più notevolissime, ma ha coinvolto diversi incidenti recenti.
+
+8. Accordo marino: Il porto non ha mai concesso un'area costituisca il suo terreno libero, lo che ha generato diverse controversie.
+
+9. Vento: In particolare nei giorni d'estate, la presenza del vento potrebbe provocare nuove situazioni pericolese.
+
+10. Costumi e comportamenti: I visitatori del porto possono vederne alcuni comportamenti problematici o accidentali.
+
+I pericoli derivano dal loro struttura geografica, dalla superficie marina e dalle condizioni climatiche, che possono variare significativamente tra le zone adjacenti.",Il pericolo principale nel porto di Napoli sono i numerosi traghetti turistici veloci.,0.0,0.0,0.0,0.0,0.5914220528593888,0.7487011773923489
+9,Da quali venti è riparato il porto di Otranto?,[''],"Otranto ha ricevuto le sue ultime due venti (Baltic) durante la notte del 19 settembre 2007. Queste venti sono stati unici negli ultimi cinque anni nel territorio italiano, e sono state riconosciute come ""venti di Otranto"". La portazione dei venti è stata eseguita in modo significativo da molteplici tempi, ma i venti più recenti hanno avuto una crescita significativa nella storia del porto.","Da tutti tranne quelli da N, che possono essere molto violenti, soprattutto d'inverno.",0.0,0.0,0.0,0.0,0.7061072051191518,0.5302950425375519
+10,Si può sbarcare sull'isola di Pianosa alle Tremiti?,[''],"Pianosa alle Tremiti è una pausa sulle coste del mare italiano, specificamente sulla Isla d'Aosta. La situazione sulle costole di Pianosa alle Tremiti è particolarmente complicata, con i suoi rami più vicini alla costa dell'Italia. Questa isola è considerata un luogo di mare e si trova pressoché al centro della regione Marche, dove funziona come un ponte tra l'Olanda e l'Italia. Non c'è un buco o un archimede che potrebbe permetterci un'isola, quindi la possibile esistenza di uno spazio sufficiente per un barreccio sulla quale si può sbarcare risulta limitata.",No: è un'area marina protetta. Bisogna restare a 500 m dalla costa.,0.0,0.0,0.0,0.0,0.7115003009984986,0.6874835543522113
+11,Quali sono i punti cospicui per riconoscere Capo Mele dal mare?,[''],"Capo Mele è un punto di alto valore per riconoscere la situazione marina del Mare d'Italia. I punti cospicui includono:
+
+1. Il ponte di Capo Mele, situato nel mare d'Italia, che funziona come un portone sulle montagne.
+
+2. La coda della nave ""Città del Mare"", una delle più grandi e notevoli di Italy, con un massimo livello di 39 m.
+
+3. Le rovine di Castiglione, un'antica città italiana, situata sulle colline della costa.
+
+4. Il lago ""Lucca"" (La Spezia), un lacino marino situato al confine tra Italia e Svezia.
+
+5. L'isola di Capo Mele, il punto di convergenza tra l'estero e l'interno del mare.
+
+6. La base dell'ancora ""Rivallo"", uno dei più grandi barcos navali italiani.
+
+7. L'immagine della piana di Capo Mele, dove l'acqua si estende fino all'altezza della montagna.
+
+8. La coda della nave ""Vittorio Emanuele II"" (1889-1890) sulla costa del mare.
+
+Questi punti rappresentano particolari caratteristiche della natura del mare italiano e possono essere utilizzati da sacerdotali, marinai o naviganti per identificare i controlli riservati alla zona.","Sul capo si trova un faro su una torre cospicua con abitazione, alta 25 metri. Sulla sommità del capo c'è una stazione di segnalazione.",0.0,0.0,0.0,0.0,0.9502352856848283,0.5751625123716759
+12,Dove posso ancorare vicino al porto di Sanremo?,[''],"Sanremo is located on the western side of Italy, near the Italian Peninsula. It has a strategic position at the entrance to the Adriatic Sea, making it an important location for naval activities. While there isn't a direct coastline adjacent to Sanremo itself, nearby towns like Verona and Vicenza provide access to waterways that might allow someone to anchor further inland if they were interested. However, the exact proximity depends on whether the coastal area around Sanremo includes any significant bodies of water close enough to make anchoring feasible within the city limits.","Si può ancorare su un fondale di 12 metri, sabbia, poco a est dell'ingresso del porto. Il fondo è buon tenitore, ma l'ancoraggio è sconsigliato con forti venti da sud (S).",0.0,0.0,0.0,0.0,0.6054765440373607,0.5483101600684429
+13,Mi descrivi il porto di Carloforte?,[''],"Carloforte è un porto situato sulla costa orientale dell'Italia, nel Mare Spagnolo. Il porto è importante per l'acqua alta e la navigazione di merci. È costituito da due piazzate principali: La Piazza del Caporalo, con il portone principale, e il Ristorante dei Caporallo, dove si trova il marecchio della città. Le case più famose includono la ""Casa del Caporallo"", il ""Riserva delle Arche"" e i ""Museo della Scienza"". La carriera di commercio è stata sottoposta al controllo del governo italiano, rendendo Carloforte una zona significativa nella sua attività marina.","Carloforte ha un piccolo porto protetto da due frangiflutti, quasi perpendicolari tra loro, che formano un ingresso stretto.",0.0,0.0,0.0,0.0,0.6850055052793725,0.6157038911374877
+14,C'è un canale VHF da contattare per informazioni sul passaggio dello Stretto di Messina?,"['any fault, accident, or loss of polluting cargo that has occurred\nsince the first contact.\nStretto di Messina VTS—Contact Information\nVessel Traffic Service\nCall sign Messina Traffic\nVHF VHF channels 10, 13, 14, and 16\nPilots\nCall sign Messina Pilots\nVHF VHF channels 12 and 16\nTelephone39-090-312-544\n39-090-312-458\n39-348-524-0823 (mobile)', 'VHF channels 8, 10, 14, and 16  (call sign: Messina Traffic). \n13.81Contact Information. —See the table titled Reggio di Cal-\nabria—Contact Information .\n13.81Anchorage.— Rada di Pentimele, lying 0.5 mile N of the\nharbor, is one of the safest an chorage roadsteads in Stretto di']","Il canale VHF da contattare per informazioni sul passaggio dello Stretto di Messina è Messina Traffic. L'interfaccia interne del canale VHF (10, 13, 14 e 16) si trova presso il ponte Messina Pilots, dove il pilota messinano può fare conto della situazione sulla voce. Il numero di telefono disponibile è 39-348-524-0823 (mobile).","I canali VHF sono 10, 13, 14 e 16.",0.99999999995,1.0,0.0,0.5,0.9797184797360631,0.7659742384888378
+15,A quali venti è esposto il porto di Trapani?,[''],"Trapani, located on the western coast of Italy's Apennine Peninsula, experiences strong winds known as gale scuro (black storm). These gales can be categorized into several types depending on their intensity:
+
+1. Gales della Sera: The strongest type of gale scuro, typically ranging from Category 5 to 6, with winds reaching up to 90 km/h.
+2. Gales del Mese: More moderate gales occurring between mid-April and early October, which usually reach up to 30 km/h.
+3. Gales della Marcia: A weaker version of the black storm, characterized by winds ranging from Category 4 to 5, at speeds of around 20-30 km/h.
+
+These winds pose significant risks for ships navigating the waters near Trapani, particularly during high tide periods. They may cause dangerous conditions such as riptides and rough seas.",Il porto è esposto a tutti i venti ed è aperto a W. In primavera i forti venti stagionali da SE possono rendere pericoloso l'ingresso.,0.0,0.0,0.0,0.0,0.5825142863315192,0.4407680349007941
+16,Che cos'è il fenomeno del marrobbio?,[''],Il fenomeno del marrobbio è una situazione particolare nei canali di mare dove l'acqua si trasforma in un liquido subtilmente scuro e dappertutto nella zona di calma. Questa scena può essere vista attraverso un'immagine di un piccolo foglio che si trova in mare o una foto di una superficie di acqua piena con i marrobbi.,"Il marrobbio è un raro fenomeno meteorologico del Mediterraneo, osservato soprattutto lungo la costa sud-occidentale (SW) della Sicilia. Consiste in oscillazioni improvvise e marcate del livello del mare, simili a un piccolo tsunami, causate da variazioni di pressione atmosferica e dal vento. Questi cambiamenti rapidi possono allagare temporaneamente le zone costiere.",0.0,0.0,0.0,0.0,0.9999999999994635,0.7411369276735262
+17,Qual è la dimensione massima delle imbarcazioni accolte nel porto di Sanremo?,[''],"La dimensione massima degli imbarcazioni accolte nel porto di Sanremo è 250 m e 36 metri di largo, con una capacità totale di circa 100.000 passeggeri.","Il porto di Sanremo può accogliere unità fino a 100 metri di lunghezza e 4,3 metri di pescaggio.",0.0,0.0,0.0,0.0,0.9999999999993087,0.7422086732268109
+18,Quali sono i pericoli per la navigazione vicino all'Isola del Giglio nell'Arcipelago Toscano?,[''],"I pericoli principali da considerare nel territorio italiano, come il Giglio, includono:
+
+1. Rischi di collisione con l'aviazione: La Isola del Giglio era situata al confine tra l'Italia e la Francia, e le collisioni portuali potrebbero avere conseguenze significative.
+
+2. Pericolo di salito: L'intensificazione dell'acqua del Giglio avrebbe potuto causare problemi durante le navze.
+
+3. Rischio di piccoli riscaldamenti: Le onde frequenti potrebbero produce ridotte di temperatura o pioggie che potrebbero danneggiare le piccole pizze.
+
+4. Rischi di polvere: Il giglio era una zona piattaforma fortemente dove le nuvole si dissolvano rapidamente, rendendo difficile la formazione di piccole pizze e i loro polpi.
+
+5. Rischi di perdita di tempo: I paesi vicini alle isole, come gli Itali, avrebbero bisogno di molto tempo per raggiungere le isole.
+
+6. Rischi di collisione con i barcos marinari: La luce del sole sarebbe necessaria per i barcos marinari, ma non era possibile evitare eventuali collisioni.
+
+7. Rischi di tempestività: Sulla sabbia, la neve e la precipitazione possono creare un ambiente di tensione più altiva rispetto ai barcos marinari.
+
+8. Rischi di accidenti marine: Potrebbero essere spesso occasionati da malattie marine o problemi di sicurezza marina.",C'è una zona interdetta 4 miglia a W dell'Isola del Giglio. Prima di entrarvi bisogna consultare le autorità locali.,0.0,0.0,0.0,0.0,0.7100127118376443,0.6684267469193805
+19,Quali pericoli ci sono entrando di notte nel porto di Civitavecchia?,[''],"In Italia, i pericoli nei porti come Civitavecchia possono variare da diversi punti di vista, ma ci sono alcune delle principali pericole:
+
+1. Rispetto al mare calmo:
+   - Rischi del caldo o dell'acqua frizzante
+   - Punti di riscaldamento che potrebbero danneggiare le nave
+   - Frustrazione nelle manovre
+
+2. Rispetto al mare calso (nebbio):
+   - Incertezza di movimento quando la nebbia si estende
+   - Potrebbe essere difficile in un ambiente non acqua
+
+3. Rispetto al vento:
+   - Sono più vulnerabili al vento quando la corrente è alta
+   - Potrebbero essere meno sicuri in loci dove il vento scorre
+
+4. Rispetto al sull'acqua:
+   - Potrebbero avere più difficoltà nella navigazione attraverso l'acqua
+   - Ristretti dai fiori e dalle foglie quando la nebbia scura
+
+5. Rispetto ai tempi:
+   - Tempere alti possono provocare problemi con le barriere di protezione
+   - Tempo e tempo può causare stress negativo durante la navata
+
+6. Rispetto alla condizione fisica:
+   - Tornelli e altre piccole informazioni sulla nave
+   - Soggetti a cambiamenti nell'aria quando la nebbia scura
+
+7. Rispetto al sistema navigabile:
+   - Pericolo rispetto al sistema di segnalazione marina
+   - Possibile difficoltà nella navigazione quando le manette sfide
+
+8. Rispetto alle persone:
+   - Rischi di imbarazzo e confusione durante le navate
+   - Potrebbero essere meno rispettati dal resto della zona
+
+Nel caso di civitavecchia, essi sono spesso dettili che si sviluppano in base alla situazione specifica del paese e dei viaggiatori.","Di notte bisogna entrare con prudenza, perché le luci di navigazione non si distinguono facilmente dalle luci della città.",0.0,0.0,0.0,0.0,0.6507919172709614,0.6178093240120256
+20,Mi descrivi i venti tipici che interessano il porto di Trieste d'inverno?,[''],"Il porto di Trieste è un importante centro commerciale e navigatore italiano, con una struttura naturale composta da vari luoghi di mare. Tali venti sono principali:
+
+1. Ventetto della Mare di Trieste: Questo vento si verifica nella parte del Mediterraneo occidentale, che scorre lungo la costa ovest del litora italiana. È noto per sua fortezza e forza, con un corso molto curvo.
+
+2. Ventetto di Napoli: Si verifica nella parte orientale del Mediterraneo, attraverso la peninsola delle Acque. È molto forte e può danneggiare le ricerche marini.
+
+3. Ventetto di Pordenio: Si verifica nel mare esterno della città di Trieste, dove funge la meridionale. La temperatura è alta durante l'estate, rendendolo uno dei luoghi più adatti al riposo dell'umore.
+
+4. Ventetto di Portocarrero: Si verifica nell'Oceano Adriatico, che scorre verso l'alto sopra la costa italiana. L'esercizio di questa serie di venti viene chiamato ""Portocarrero"" perché la parte occidentale della città lo definisce ""Ponte.""
+
+5. Ventetto di Nettuno: Si verifica nelle acque estreme di Trieste, dove funge la meridionali. Questo vento è altamente colpito e può causare problemi nella navigazione.
+
+6. Ventetto di Marani: Si verifica in parte del Mediterraneo sud, che scorre verso l'alto sopra la costa italiana. È forte e potrebbe aiutare a mantenere le ricerche marini stabili.
+
+Questi venti rappresentano un dominio fisico e meteorologico significativo dell'area sulle colline del Po, dove esistono diverse situazioni di onda e fortezza.","Da settembre a marzo i venti si alternano di solito tra NW e NE. I venti da NE soffiano a volte con tale forza da sollevare mare nel Mar Piccolo. I venti da SW sollevano un mare vivace e causano acqua alta nel Mar Grande. I venti da SE, soprattutto d'inverno, sono forti e possono disturbare le operazioni di carico delle navi ormeggiate nel Porto Mercantile.",0.0,0.0,0.0,0.0,0.7752459728208431,0.6852818449333088
+21,Che correnti ci sono nel porto di Chioggia?,[''],"Nel porto di Chioggia, Italia, si sono presenti diversi tipi di corsi e navigazione:
+1. Corsa marina italiana: Conosciuta per la sua tradizionale richiesta di saluti a bordo, questa è una delle principali attività commerciali nell'area.
+2. Corsa a coda da pugliese: Un tipo di corsa più breve con un ciclo di partenza lungo i ponti, preferito dai passeggeri locali.
+3. Corsa a sasso: Una corsa simile a quella di Monaco, ma con un tempo di partenza più breve.
+4. Corsa a rotta: Un tipo di corsa con un ritardo di partenza del terzo giorno.
+5. Corsa a coda da giacca: Questa è una corsa più complessa con diverse condizioni di trascinamento, caratterizzata dalla massima velocità.
+
+Inoltre, l'atmosferica è stata influenzata dal clima italiano, che può variare durante il giorno e night, facendo vari corsi nelle zone riscaldate e le zone notate per il caldo.","Le correnti sono forti e dipendono soprattutto da piogge, deflusso delle acque e vento. Con forti venti da NE e da SE la corrente tra i moli può arrivare a 4 nodi.",0.0,0.0,0.0,0.0,0.8063721211281273,0.6461504752885641
+22,Qual è il pescaggio nel porto di Rimini?,[''],"Rimini, un importante puerto italiano, ha una larga storia di pesce. Iniziò la produzione di pesce in rimini almeno trecento anni fa. L'acquare e i pescii sono molto comuni nella zona, ma anche ci sono altri formaggi e prodotti agricoli che si producevano nei rami di rimini.","Il porto ha fondali da 2,9 a 3,7 m ed è soggetto a insabbiamento.",0.0,0.0,0.0,0.0,0.6953135352546157,0.5929608332106511
+23,La rada di Portoferraio è sicura per l'ancoraggio?,[''],"La rada di Portoferraio, situata sulle colline di San Marco, è un'area molto speciale e sicura per l'anzeroggiamento. La sua struttura è fatta di corallo e dietroggia, con una roccia che la rende un punto cruciale per l'intera zona del Mare d'Italia. Il mare vicino alla rada non ha alcuna struttura navigabile, ma i marinai possono usare il ponte più vicino per accesso. Questa zona è costituita da piccole colline e montagne, che rappresentano un importante punto di vista durante l'angolo tra Italia e Italia dell'Oriente"".","La rada di Portoferraio offre ancoraggio a unità di ogni dimensione, ma il fondo di fango molle non è un buon tenitore. Con i venti da SE, prevalenti nella zona, si rischia di arare anche dando fondo a due ancore. È importante restare lontani dalle aree di evoluzione dei traghetti e dagli accessi al porto. L'onda dei traghetti a volte fa muovere un po' le barche, ma non è un pericolo serio per chi è all'ancora.",0.0,0.0,0.0,0.0,0.8114082559734118,0.7480835233271896
+24,Quali divieti ci sono nell'Area Marina Protetta di Portofino?,[''],"In Area Marina Protetta di Portofino, i segni politici e fisici della Protezione Civile sono ritenuti molto importanti per le attività marittime. Questo approccio è esistito dal XIX secolo e ha sorgono da vari ambientali, come il mare, le isole, la costa e l'acqua. Tuttavia, alcuni dettagli importanti sono privati e non sono pubblici. Inoltre, la protezione delle isole, particolarmente la Corte del Mare, è stata costituita per garantire un equilibrio tra la sicurezza nautica e la conservazione degli habitat naturali.","Nell'Area Marina Protetta di Portofino è vietato ancorare, pescare e perfino entrare senza autorizzazione.",0.0,0.0,0.0,0.0,0.7971741654456004,0.7686282433816555
+25,In quale parte del porto della Spezia si trova la base navale?,"['Sector 10. Italy—West Coast—Ruisseau Saint-Lo uis to Promontorio di Piombino    243\nPub. 131zia, is protected by Diga Foran ea, a detached breakwater, and\nforms the extensive harbor of La Spezia. The port has commer-\ncial facilities, but is also a main naval base with a large naval\nshipyard situated in its NW part.\n10.31Tides—Currents.— Tides are almost negligible. See the ta-']","The base navy base located in sector 10. Italy—West Coast—Ruisseau Saint-Lo, Promontorio di Piombino, forms the extensive harbor of La Spezia. This area supports both commercial activities and serves as a primary naval base for the region.",La base navale si trova nella parte NW del porto.,0.0,1.0,0.0,0.75,0.5751368623267786,0.6225340037054866

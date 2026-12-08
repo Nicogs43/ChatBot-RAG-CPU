@@ -1,0 +1,2 @@
+runs,rows,missing_scores,llm_context_precision_without_reference,context_recall,factual_correctness,faithfulness,answer_relevancy,semantic_similarity
+3,75,0,0.4333333332953333,0.25,0.11253333333333333,0.34717460317460314,0.9331138896658683,0.7323772440643604

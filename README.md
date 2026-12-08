@@ -20,7 +20,7 @@ This creates `.venv` with Python 3.12 and the exact versions recorded in `uv.loc
 
 ### 2. Download Required Models
 To run the code, you need to download (from the repository root):
-- An embedding model ```uv run python download_embedding_model.py```
+- An embedding model ```uv run python download_embedding_model.py``` (default `BAAI/bge-small-en-v1.5`; for the multilingual `hybrid_m3` retrieval profile also ```uv run python download_embedding_model.py BAAI/bge-m3 --weight-format int8```)
 - (Optional) A reranker model ```uv run python download_reranker_model.py```
 - A Small Language Model (SLM) ```uv run python download_model.py```
 
@@ -31,7 +31,11 @@ Generate the vector index required for the R.A.G. part by running:
 cd bin
 uv run python create_vectordb.py
 ```
-You can adjust the parameters using the available command-line options.
+You can adjust the parameters using the available command-line options. The index of the `hybrid_m3` profile (multilingual, chunks prefixed with their port and section) is built with:
+
+```bash
+uv run python create_vectordb.py --embedding_model BAAI/bge-m3 --chunk_size 800 --chunk_overlap 100 --section-headers --vectorstore_path ../vectorstore_bge-m3_800_100
+```
 
 ### 4. Run the Main Application
 Once all models are downloaded and the vector index is created, you can execute the main application (still from `bin/`) with:
@@ -45,6 +49,8 @@ if you want try the application with a GUI done with Gradio you can execute the 
 ```bash
 uv run python main_gradio.py
 ```
+Every entry point takes `--profile baseline|hybrid_m3` (retrieval profile, default `baseline`) and `--match-language` (answer in the language of the question). `hybrid_m3` combines keyword (BM25) and vector search and finds the right passage far more often, above all for Italian questions (see `data/retrieval_eval/README.md`), but takes several seconds more per question.
+
 The page opens at http://127.0.0.1:7860. It streams the answer, shows the passages of the guide it was built from (with their page) and how long the answer took, and lets you switch between the models you have downloaded. Add `--no-browser` on a machine without a display.
 
 ---
@@ -66,6 +72,8 @@ The scripts in `evaluation/` replace the thesis Colab notebooks (kept for refere
 uv run evaluation/ragas_metrics.py data/qwen_3b_data_with_answer.csv --runs 3
 uv run evaluation/plot_metrics.py data/metrics/deepseek-v4.1-flash          # compare the models
 uv run evaluation/plot_inference_time.py data/inference_time                # load time, inference time, RAM
+# retrieval only, no language model (from bin/): did the right PDF page reach the model?
+uv run python retrieval_bench.py --profiles baseline hybrid_m3 --langs en it
 ```
 
 The judge is `deepseek-ai/DeepSeek-V4.1-Flash` with reasoning off (about $0.10 per model per run); answer relevancy and semantic similarity use `BAAI/bge-base-en-v1.5` locally. `--provider openai` uses gpt-4o as in the thesis. Each script's `--help` lists its outputs.
