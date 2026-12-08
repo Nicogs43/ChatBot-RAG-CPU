@@ -76,8 +76,8 @@ def test_baseline_profile_matches_the_thesis_settings():
     assert config.retrieval_config == expected
 
 
-def test_default_profile_is_baseline():
-    assert config.default_retrieval_profile == "baseline"
+def test_default_profile_is_hybrid_m3():
+    assert config.default_retrieval_profile == "hybrid_m3"
 
 
 def test_every_profile_has_index_and_embedder():

@@ -45,7 +45,7 @@ retrieval_profiles = {
         rerank_threshold=0.1,  # calibrated on data/retrieval_eval (see its README)
     ),
 }
-default_retrieval_profile = "baseline"
+default_retrieval_profile = "hybrid_m3"
 
 # The baseline profile under its historical names.
 vectorstore_path = retrieval_profiles["baseline"]["vectorstore_path"]

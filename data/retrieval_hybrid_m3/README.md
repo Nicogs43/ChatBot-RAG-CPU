@@ -48,7 +48,7 @@ hybrid_m3 risolve il problema per cui è nato: il retrieval non torna più vuoto
 
 Restano da decidere:
 
-1. **Cambiare il default** (`default_retrieval_profile` in `bin/config.py`) da `baseline` a `hybrid_m3`. Se la latenza pesa, `candidates=10` dimezza il tempo del reranker e perde una sola risposta italiana nel banco.
+1. **Default**: deciso, `default_retrieval_profile` in `bin/config.py` ora è `hybrid_m3`. Se la latenza pesa, `candidates=10` dimezza il tempo del reranker e perde una sola risposta italiana nel banco.
 2. **Lingua della risposta.** Con un modello da 0.5B l'istruzione di sistema non basta. Prima di cambiare il default conviene provare a ripetere l'istruzione nel turno utente o a usare un modello più grande (qwen_1.5b, qwen_3b).
 3. **Approccio C (filtro per porto)**: rimandato. L'unico errore di porto sbagliato rimasto nel banco ("Sanremo" contro "San Remo" nel PDF) lo risolverebbe un dizionario di varianti dei nomi più che un filtro.
 

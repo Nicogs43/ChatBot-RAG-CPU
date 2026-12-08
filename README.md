@@ -49,7 +49,7 @@ if you want try the application with a GUI done with Gradio you can execute the 
 ```bash
 uv run python main_gradio.py
 ```
-Every entry point takes `--profile baseline|hybrid_m3` (retrieval profile, default `baseline`) and `--match-language` (answer in the language of the question). `hybrid_m3` combines keyword (BM25) and vector search and finds the right passage far more often, above all for Italian questions (see `data/retrieval_eval/README.md`), but takes several seconds more per question.
+Every entry point takes `--profile baseline|hybrid_m3` (retrieval profile, default `hybrid_m3`, which needs the bge-m3 embedder and its index from steps 2 and 3; `baseline` is the thesis setup) and `--match-language` (answer in the language of the question). `hybrid_m3` combines keyword (BM25) and vector search and finds the right passage far more often, above all for Italian questions (see `data/retrieval_eval/README.md`), but takes several seconds more per question.
 
 The page opens at http://127.0.0.1:7860. It streams the answer, shows the passages of the guide it was built from (with their page) and how long the answer took, and lets you switch between the models you have downloaded. Add `--no-browser` on a machine without a display.
 
