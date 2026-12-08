@@ -37,7 +37,7 @@ dev = [
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-src = ["bin", "evaluation"]
+src = ["bin", "evaluation", "installer"]
 extend-exclude = ["evaluation/*.ipynb"]
 
 [tool.ruff.lint]
@@ -49,7 +49,7 @@ select = ["E", "F", "W", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["bin", "evaluation"]
+pythonpath = ["bin", "evaluation", "installer"]
 filterwarnings = [
     # Known and accepted for now: FAISS, the OpenVINO embeddings and the reranker come from langchain-community.
     "ignore:`langchain-community` is being sunset:DeprecationWarning",
