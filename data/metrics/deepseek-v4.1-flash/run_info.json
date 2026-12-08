@@ -1,0 +1,80 @@
+{
+  "gemma": {
+    "source": "data\\gemma_data_with_answer.csv",
+    "date": "2026-12-07",
+    "provider": "together",
+    "judge": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "judge_reasoning": false,
+    "embeddings": "BAAI/bge-base-en-v1.5",
+    "runs": 3,
+    "questions": 25,
+    "input_tokens": 524101,
+    "output_tokens": 85538,
+    "estimated_cost_usd": 0.2599
+  },
+  "phi_int4": {
+    "source": "data\\phi_int4_data_with_answer.csv",
+    "date": "2026-12-07",
+    "provider": "together",
+    "judge": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "judge_reasoning": false,
+    "embeddings": "BAAI/bge-base-en-v1.5",
+    "runs": 3,
+    "questions": 25,
+    "input_tokens": 536745,
+    "output_tokens": 104277,
+    "estimated_cost_usd": 0.2862
+  },
+  "phi_int8": {
+    "source": "data\\phi_int8_data_with_answer.csv",
+    "date": "2026-12-07",
+    "provider": "together",
+    "judge": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "judge_reasoning": false,
+    "embeddings": "BAAI/bge-base-en-v1.5",
+    "runs": 3,
+    "questions": 25,
+    "input_tokens": 545214,
+    "output_tokens": 115549,
+    "estimated_cost_usd": 0.3022
+  },
+  "qwen_0.5b": {
+    "source": "data\\qwen_0.5b_data_with_answer.csv",
+    "date": "2026-12-07",
+    "provider": "together",
+    "judge": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "judge_reasoning": false,
+    "embeddings": "BAAI/bge-base-en-v1.5",
+    "runs": 3,
+    "questions": 24,
+    "input_tokens": 540210,
+    "output_tokens": 123762,
+    "estimated_cost_usd": 0.3106
+  },
+  "qwen_1.5b": {
+    "source": "data\\qwen_1.5b_data_with_answer.csv",
+    "date": "2026-12-07",
+    "provider": "together",
+    "judge": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "judge_reasoning": false,
+    "embeddings": "BAAI/bge-base-en-v1.5",
+    "runs": 3,
+    "questions": 25,
+    "input_tokens": 551924,
+    "output_tokens": 110326,
+    "estimated_cost_usd": 0.298
+  },
+  "qwen_3b": {
+    "source": "data\\qwen_3b_data_with_answer.csv",
+    "date": "2026-12-07",
+    "provider": "together",
+    "judge": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "judge_reasoning": false,
+    "embeddings": "BAAI/bge-base-en-v1.5",
+    "runs": 3,
+    "questions": 25,
+    "input_tokens": 542143,
+    "output_tokens": 106300,
+    "estimated_cost_usd": 0.2902
+  }
+}

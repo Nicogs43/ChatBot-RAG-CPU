@@ -16,6 +16,4 @@ Stack: OpenVINO 2026.4.1, optimum-intel 2.3.0, transformers 5.15.1. Same RAG set
 | Mean answer length (words) | 77 | 52 |
 
 RSS includes the embedder, reranker and FAISS index (~1.3 GB before the model is loaded).
-RAGAS metrics: not computed yet (no judge API key); run
-`uv run evaluation/ragas_metrics.py data/qwen3.5_0.8b/qwen3.5_0.8b_data_with_answer.csv`
-and the same on `baseline_qwen_0.5b/qwen_0.5b_data_with_answer.csv` with `OPENAI_API_KEY` set.
+RAGAS metrics: `metrics/deepseek-v4.1-flash/` here and in `baseline_qwen_0.5b/` (see `evaluation/ragas_metrics.py`).

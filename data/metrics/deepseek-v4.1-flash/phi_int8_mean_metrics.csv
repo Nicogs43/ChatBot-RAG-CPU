@@ -1,0 +1,2 @@
+runs,rows,llm_context_precision_without_reference,context_recall,factual_correctness,faithfulness,answer_relevancy,semantic_similarity
+3,75,0.5866666666079999,0.24333333333333335,0.12426666666666666,0.4869841269841269,0.8809500943556526,0.7535812507890797

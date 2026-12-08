@@ -57,6 +57,19 @@ uv run ruff check . --fix     # lint
 uv run ruff format .          # format
 ```
 
+### Evaluation
+
+The scripts in `evaluation/` replace the thesis Colab notebooks (kept for reference) and run locally, each in its own environment created by uv:
+
+```bash
+# RAGAS metrics of a model's answers (bin/test_SLMs.py output); judge on Together AI, TOGETHER_API_KEY in .env
+uv run evaluation/ragas_metrics.py data/qwen_3b_data_with_answer.csv --runs 3
+uv run evaluation/plot_metrics.py data/metrics/deepseek-v4.1-flash          # compare the models
+uv run evaluation/plot_inference_time.py data/inference_time                # load time, inference time, RAM
+```
+
+The judge is `deepseek-ai/DeepSeek-V4.1-Flash` with reasoning off (about $0.10 per model per run); answer relevancy and semantic similarity use `BAAI/bge-base-en-v1.5` locally. `--provider openai` uses gpt-4o as in the thesis. Each script's `--help` lists its outputs.
+
 The thesis experiments ran on the 2024 versions of the libraries (OpenVINO 2024.3, optimum-intel 1.19, transformers 4.44, LangChain 0.2). Those exact versions are recorded in commit `f944926`; the results in `data/` were produced with them.
 
 ---
@@ -65,6 +78,5 @@ The thesis experiments ran on the 2024 versions of the libraries (OpenVINO 2024.
 
 Ideas for the next iterations, not yet started:
 
-- **A newer 0.5B-class model.** Export a more recent small model (qwen3.5 0.5b) with `download_model.py`, add it to `model_dict` in `bin/config.py`, and run the same 25-question evaluation and timing tests on it (`test_SLMs.py`, `time_inference.py`) to compare it with Qwen2.5-0.5B. Use `--output-dir` so the thesis results in `data/` are kept.
 - **More and different documents, up to nautical charts.** Today the index is built from a single PDF and only `.pdf` files can be loaded. The first step is several documents of different kinds in one index; the long-term goal is answering from charts and maps, which are not plain text and will need their own way of being read and retrieved.
-- **Rethink the model evaluation.** The current flow (answers CSV, then RAGAS metrics in the Colab notebooks under `evaluation/`) dates from the thesis. Review which metrics are used, how they are computed, and whether the evaluation can run locally and reproducibly.
+- **Rethink the model evaluation.** The evaluation now runs locally with a current judge (`evaluation/`), but the metrics are still the thesis ones. Review which metrics fit a maritime RAG assistant, for example answers given without any retrieved passage, which RAGAS scores poorly but does not flag.
