@@ -24,6 +24,11 @@ if __name__ == "__main__":
         default="BAAI/bge-small-en-v1.5",
         help="Name of the embedding model to use (model_vendor/actual_model_id)",
     )
+    parser.add_argument(
+        "--section-headers",
+        action="store_true",
+        help="Prefix every chunk with its place and section (needed by the hybrid_m3 profile)",
+    )
     parser.add_argument("--vectorstore_path", type=str, default=vectorstore_path, help="Path to save the vector store")
 
     args = parser.parse_args()
@@ -54,6 +59,7 @@ if __name__ == "__main__":
             args.chunk_overlap,
             args.embedding_model,
             args.vectorstore_path,
+            section_headers=args.section_headers,
         )
     except Exception as e:
         logging.error(f"Failed to create vector store: {e}")

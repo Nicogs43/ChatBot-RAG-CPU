@@ -15,6 +15,7 @@ from langchain_text_splitters import (
 )
 
 from config import embedding_model_id, embedding_models_dir, reranker_path, vectorstore_path
+from sections import annotate_chunks
 
 logger = logging.getLogger(__name__)
 
@@ -101,7 +102,13 @@ def load_single_document(file_path: str) -> list[Document]:
 
 
 def create_vectordb(
-    docs, spliter_name, chunk_size, chunk_overlap, embedding_model, vector_store_name=vectorstore_path
+    docs,
+    spliter_name,
+    chunk_size,
+    chunk_overlap,
+    embedding_model,
+    vector_store_name=vectorstore_path,
+    section_headers: bool = False,
 ) -> str:
     """
     Create a vectorstore from a list of documents
@@ -112,6 +119,7 @@ def create_vectordb(
       chunk_size: chunk size
       chunk_overlap: chunk overlap
       vectorstore_path: path to save vectorstore
+      section_headers: prefix every chunk with its place and section (sections.annotate_chunks)
     Returns:
       vectorstore
     """
@@ -126,6 +134,8 @@ def create_vectordb(
         chunk_overlap=chunk_overlap,
     )
     texts = text_splitter.split_documents(documents)
+    if section_headers:
+        texts = annotate_chunks(texts)
     start_time = time.time()
     vector_index = FAISS.from_documents(texts, load_ov_embedding_model(embedding_model))
     print("--- %s seconds ---" % (time.time() - start_time))
