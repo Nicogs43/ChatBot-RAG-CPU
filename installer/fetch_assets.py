@@ -1,7 +1,7 @@
 """Download the pre-exported assets of the manifest from HuggingFace into the data folder of an installed copy.
 
 Run by install.ps1 with the installed environment:
-    app\\.venv\\Scripts\\python.exe app\\installer\fetch_assets.py --data-root <data folder>
+    app/.venv/Scripts/python.exe app/installer/fetch_assets.py --data-root <data folder>
 
 snapshot_download with local_dir skips files that are already there and unchanged and resumes interrupted ones, so
 running it again after a failure or an update only downloads what is missing or changed.

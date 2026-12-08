@@ -1,0 +1,3 @@
+# Windows scripts of the installer: cmd.exe needs CRLF, and PowerShell 5.1 is happiest with it too.
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
