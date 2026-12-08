@@ -37,6 +37,10 @@ uv run python retrieval_bench.py --profiles baseline hybrid_m3 --langs en it [--
 uv run python time_inference.py --mode first  # default: one cold call on question 1 per model -> ../data/inference_time/*_first_question.csv
 uv run python time_inference.py --mode all [--pause 1.0]  # all 25 questions (inference-steps series) -> ../data/inference_time/*_new.csv
 # time_inference.py also takes --models and --output-dir; both modes record init time, inference time and RAM (RSS + private bytes, peak during inference)
+
+# Windows installer release (see installer/README.md)
+uv run installer/publish_assets.py [--dry-run]   # upload the manifest's assets to HF in one commit, pin manifest.json to it
+uv run installer/build_installer.py vX.Y.Z       # -> dist/MarineChat-Installer.zip (refuses an unpinned manifest)
 ```
 
 ## Architecture
@@ -53,11 +57,13 @@ uv run python time_inference.py --mode all [--pause 1.0]  # all 25 questions (in
 - The embedding model used to query FAISS must match the one used to build it: each profile pairs its index with its embedder.
 - `FAISS.load_local` uses `allow_dangerous_deserialization=True`, because the index is a local pickle.
 - `qwen3.5_0.8b` is the official `OpenVINO/Qwen3.5-0.8B-fp16-ov` export downloaded with `huggingface_hub.snapshot_download` into `model/Qwen/Qwen3.5-0.8B/fp16` (`download_model.py` cannot handle multimodal exports); it needs optimum-intel >= 2.3 and transformers >= 5.15. Its results are in `data/qwen3.5_0.8b/`, with a Qwen2.5-0.5B baseline re-run on the same stack in `baseline_qwen_0.5b/`.
+- `config.DATA_ROOT` is where assets live (models, `models/`, `reranker/`, indexes, documents): the repo root, or the folder in `MARINECHAT_DATA` on an installed copy, where the PDF is under `documents/` instead of `samples/` (`config.DOCUMENTS_DIR`) and `CACHE_DIR`/`ENV_PATH` are reserved for the future online tools. Code and results (`DATA_DIR`) always stay under `ROOT`.
+- [installer/](installer/) installs MarineChat on a Windows PC without git or Python (Italian README): `manifest.json` pins the pre-exported assets on the HF repo `Nicogs43/marinechat-assets` (commit hash) plus the recommended model and profile; `fetch_assets.py`, `launch.py` (offline chat, single instance), `publish_assets.py`, `build_installer.py`, and the PowerShell `windows/install.ps1` / `update.ps1` / `uninstall.ps1`. The `.ps1` files must stay UTF-8 with BOM and CRLF.
 - Phi and Gemma are slow on the development machine (minutes per question, Gemma ~15 min to load): use `qwen_0.5b` for quick checks.
 
 ## Tests
 
-`tests/` covers everything that can run without a model: config, prompt building and the Gemma fallback, streaming/stop/error handling in `RagEngine`, retrieval and metadata restoring, `proc_data`, the timing helpers, the Gradio handlers and HTML rendering, the section parser (`test_sections.py`), BM25/RRF/hybrid search and the threshold (`test_vectordb.py`), profiles and `load_retriever` (`test_retrieval.py`), the retrieval bench scoring (`test_retrieval_bench.py`), and the data handling of the `evaluation/` scripts (`tests/test_evaluation.py`; `evaluation/` is on pytest's `pythonpath`, their plotting and RAGAS calls are not tested). `tests/conftest.py` provides `FakeModel`, `FakeTokenizer`, `FakeReranker`, `FakeRetriever` and the `make_engine` fixture, which builds a real `RagEngine` around them by patching `chatbot.load_openvino_model`. Nothing in the suite checks real model output, speed or RAM; for that run an entry point with `qwen_0.5b`.
+`tests/` covers everything that can run without a model: config, prompt building and the Gemma fallback, streaming/stop/error handling in `RagEngine`, retrieval and metadata restoring, `proc_data`, the timing helpers, the Gradio handlers and HTML rendering, the section parser (`test_sections.py`), BM25/RRF/hybrid search and the threshold (`test_vectordb.py`), profiles and `load_retriever` (`test_retrieval.py`), the retrieval bench scoring (`test_retrieval_bench.py`), and the data handling of the `evaluation/` scripts (`tests/test_evaluation.py`; `evaluation/` is on pytest's `pythonpath`, their plotting and RAGAS calls are not tested), and the installer (`test_installer_manifest.py`, `test_fetch_assets.py`, `test_publish_assets.py`, `test_launch.py`, `test_build_installer.py`, `test_windows_scripts.py`, which parses the `.ps1` files with PowerShell; `installer/` is on `pythonpath`; the `installed_config` fixture reloads `config` with `MARINECHAT_DATA`). `tests/conftest.py` provides `FakeModel`, `FakeTokenizer`, `FakeReranker`, `FakeRetriever` and the `make_engine` fixture, which builds a real `RagEngine` around them by patching `chatbot.load_openvino_model`. Nothing in the suite checks real model output, speed or RAM; for that run an entry point with `qwen_0.5b`.
 
 ## Evaluation data flow
 

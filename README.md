@@ -53,6 +53,17 @@ Every entry point takes `--profile baseline|hybrid_m3` (retrieval profile, defau
 
 The page opens at http://127.0.0.1:7860. It streams the answer, shows the passages of the guide it was built from (with their page) and how long the answer took, and lets you switch between the models you have downloaded. Add `--no-browser` on a machine without a display.
 
+## Install on another Windows PC 💻
+
+To use MarineChat on a Windows 10/11 PC without cloning the repository or installing anything by hand (internet is needed only during the installation):
+
+1. Download `MarineChat-Installer.zip` from the [latest release](https://github.com/Nicogs43/ChatBot-RAG-CPU/releases/latest) and extract it.
+2. Double-click `Installa MarineChat.cmd`. If Windows shows "Windows protected your PC", click "More info" → "Run anyway".
+3. Wait: it downloads about 3 GB (Python, libraries, the Qwen2.5-0.5B model, the embedder, the reranker and the index) and needs 6 GB of free disk space. No administrator rights are needed.
+4. Open **MarineChat** from the desktop: the chat opens in the browser and works offline. **Aggiorna MarineChat** installs the latest release, keeping what was already downloaded; **Disinstalla MarineChat** is in the Start menu.
+
+Everything goes into `%LOCALAPPDATA%\MarineChat`. How to publish a release with a new installer: [installer/README.md](installer/README.md).
+
 ---
 
 ## Development 🛠️
