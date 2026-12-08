@@ -1,15 +1,23 @@
+import os
 from pathlib import Path
 
-# All paths are resolved from the repository root, so the scripts work from any directory.
+# Code and results are resolved from the repository root, so the scripts work from any directory.
+# Assets (models, indexes, documents) are resolved from DATA_ROOT: the repository root during development, the
+# data folder of an installed copy when MARINECHAT_DATA is set (see installer/README.md).
 ROOT = Path(__file__).resolve().parent.parent
+INSTALLED = "MARINECHAT_DATA" in os.environ
+DATA_ROOT = Path(os.environ["MARINECHAT_DATA"]).resolve() if INSTALLED else ROOT
+DOCUMENTS_DIR = DATA_ROOT / "documents" if INSTALLED else ROOT / "samples"
+CACHE_DIR = DATA_ROOT / "cache"  # data downloaded by the future online tools
+ENV_PATH = DATA_ROOT / ".env"  # API keys of the future online tools
 DATA_DIR = ROOT / "data"
 INFERENCE_TIME_DIR = DATA_DIR / "inference_time"
 QUESTIONS_PATH = DATA_DIR / "questions_ground_truths_25.csv"
 QUESTIONS_IT_PATH = DATA_DIR / "questions_ground_truths_25_it.csv"
 RETRIEVAL_EVAL_DIR = DATA_DIR / "retrieval_eval"
 
-pdf_path = str(ROOT / "samples" / "Ports_chapters_10_to_20.pdf")
-embedding_models_dir = ROOT / "models"  # download_embedding_model.py exports here
+pdf_path = str(DOCUMENTS_DIR / "Ports_chapters_10_to_20.pdf")
+embedding_models_dir = DATA_ROOT / "models"  # download_embedding_model.py exports here
 
 # Retrieval pipelines. Each profile names its FAISS index and the embedding model that built it
 # (the two must match), plus its search parameters.
@@ -18,7 +26,7 @@ embedding_models_dir = ROOT / "models"  # download_embedding_model.py exports he
 #   reciprocal rank fusion; reranker with a threshold on its relevance score.
 retrieval_profiles = {
     "baseline": dict(
-        vectorstore_path=str(ROOT / "vectorstore_ov_400_50"),
+        vectorstore_path=str(DATA_ROOT / "vectorstore_ov_400_50"),
         chunk_size=400,  # chunk_size, chunk_overlap and section_headers: how the index was built (create_vectordb.py)
         chunk_overlap=50,
         section_headers=False,
@@ -31,7 +39,7 @@ retrieval_profiles = {
         score_threshold=0.6,
     ),
     "hybrid_m3": dict(
-        vectorstore_path=str(ROOT / "vectorstore_bge-m3_800_100"),
+        vectorstore_path=str(DATA_ROOT / "vectorstore_bge-m3_800_100"),
         chunk_size=800,
         chunk_overlap=100,
         section_headers=True,
@@ -50,7 +58,7 @@ default_retrieval_profile = "hybrid_m3"
 # The baseline profile under its historical names.
 vectorstore_path = retrieval_profiles["baseline"]["vectorstore_path"]
 embedding_model_id = retrieval_profiles["baseline"]["embedding_model_id"]
-reranker_path = str(ROOT / "reranker" / "bge-reranker-v2-m3_quantized")
+reranker_path = str(DATA_ROOT / "reranker" / "bge-reranker-v2-m3_quantized")
 
 DEFAULT_RAG_PROMPT = """\
 You are an assistant for question-answering tasks about maritime domain. Use the following pieces of retrieved context to answer the question. If you don't know the answer, just say that you don't know. Use three sentences maximum and keep the answer concise.\
@@ -90,7 +98,7 @@ LANGUAGE_INSTRUCTION = "Always answer in the same language as the question."
 
 
 def _model(relative_path: str, system_prompt: str) -> dict:
-    return {"model_path": str(ROOT / "model" / relative_path), "system_prompt": system_prompt}
+    return {"model_path": str(DATA_ROOT / "model" / relative_path), "system_prompt": system_prompt}
 
 
 # Short model key -> local OpenVINO IR folder and system prompt. The key also
@@ -125,6 +133,6 @@ def available_models() -> list:
 
 def model_label(model_key: str) -> str:
     """Readable model name for the UI, e.g. 'Phi-3.5-mini-instruct (int4)'."""
-    parts = Path(model_dict[model_key]["model_path"]).relative_to(ROOT / "model").parts[1:]
+    parts = Path(model_dict[model_key]["model_path"]).relative_to(DATA_ROOT / "model").parts[1:]
     name, variant = parts[0], parts[1:]
     return f"{name} ({variant[0]})" if variant else name

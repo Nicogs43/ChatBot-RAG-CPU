@@ -100,3 +100,16 @@ def make_engine(monkeypatch, docs):
         return engine, model, tokenizer
 
     return _make
+
+
+@pytest.fixture
+def installed_config(tmp_path, monkeypatch):
+    """config reloaded as on an installed PC: assets under MARINECHAT_DATA=tmp_path."""
+    import importlib
+
+    import config
+
+    monkeypatch.setenv("MARINECHAT_DATA", str(tmp_path))
+    yield importlib.reload(config)
+    monkeypatch.delenv("MARINECHAT_DATA")
+    importlib.reload(config)

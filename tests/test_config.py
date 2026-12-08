@@ -91,3 +91,28 @@ def test_hybrid_profile_uses_bge_m3_without_query_instruction():
     assert hybrid["embedding_model_id"] == "BAAI/bge-m3"
     assert hybrid["query_instruction"] == ""
     assert hybrid["hybrid"] is True
+
+
+def test_installed_paths_live_under_the_data_root(installed_config, tmp_path):
+    assert installed_config.DATA_ROOT == tmp_path
+    assert installed_config.INSTALLED
+    assert Path(installed_config.pdf_path) == tmp_path / "documents" / "Ports_chapters_10_to_20.pdf"
+    assert Path(installed_config.reranker_path) == tmp_path / "reranker" / "bge-reranker-v2-m3_quantized"
+    assert installed_config.embedding_models_dir == tmp_path / "models"
+    for profile in installed_config.retrieval_profiles.values():
+        assert tmp_path in Path(profile["vectorstore_path"]).parents
+    for details in installed_config.model_dict.values():
+        assert (tmp_path / "model") in Path(details["model_path"]).parents
+    assert installed_config.CACHE_DIR == tmp_path / "cache"
+    assert installed_config.ENV_PATH == tmp_path / ".env"
+    assert installed_config.DATA_DIR == installed_config.ROOT / "data"  # results stay with the code
+
+
+def test_without_data_root_everything_stays_in_the_repo():
+    assert not config.INSTALLED
+    assert config.DATA_ROOT == config.ROOT
+    assert Path(config.pdf_path) == config.ROOT / "samples" / "Ports_chapters_10_to_20.pdf"
+
+
+def test_model_label_works_with_a_data_root(installed_config):
+    assert installed_config.model_label("phi_int4") == "Phi-3.5-mini-instruct (int4)"
