@@ -1,11 +1,14 @@
 import logging
+import re
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from langchain_community.document_compressors.openvino_rerank import OpenVINOReranker
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_community.embeddings import OpenVINOBgeEmbeddings
+from langchain_community.retrievers import BM25Retriever
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
 from langchain_text_splitters import (
@@ -144,7 +147,32 @@ def create_vectordb(
     return f"Vectorstore created at {vector_store_name}"
 
 
-def retrieve_documents(
+@dataclass
+class RetrievalResult:
+    """What a search found: the candidates given to the reranker, and the passages given to the model."""
+
+    candidates: list[Document]
+    final: list[Document]
+
+
+def rerank_documents(reranker, docs: list[Document], question: str, top_n: int) -> list[Document]:
+    """Keep the top_n docs by reranker relevance, best first, with their metadata and a relevance_score."""
+    if not docs:
+        return []
+    reranker.top_n = top_n
+    reranked = []
+    for hit in reranker.compress_documents(docs, question):
+        # The reranker returns bare copies: metadata is only {"id": position in docs, "relevance_score"}.
+        # Put the original metadata (source, page) back.
+        original = docs[hit.metadata["id"]] if "id" in hit.metadata else hit
+        score = float(hit.metadata.get("relevance_score", 0.0))
+        reranked.append(
+            Document(page_content=hit.page_content, metadata={**original.metadata, "relevance_score": score})
+        )
+    return reranked
+
+
+def baseline_search(
     vector_index: FAISS,
     question: str,
     reranker: OpenVINOReranker | None = None,
@@ -152,9 +180,9 @@ def retrieve_documents(
     vector_search_top_k: int = 5,
     vector_rerank_top_n: int = 2,
     score_threshold: float = 0.6,
-) -> list[Document]:
+) -> RetrievalResult:
     """
-    Retrieve the documents used as context for a question.
+    The thesis pipeline: vector search (with a similarity threshold), then the reranker keeps the best ones.
 
     Params:
         vector_index: vectorstore
@@ -164,8 +192,6 @@ def retrieve_documents(
         vector_search_top_k: top k for search
         vector_rerank_top_n: top n kept after rerank
         score_threshold: score threshold (only for similarity_score_threshold)
-    Returns:
-      the vector search results, narrowed down by the reranker if there is one
     """
     if vector_rerank_top_n > vector_search_top_k:
         raise ValueError("Search top k must >= Rerank top n")
@@ -174,17 +200,64 @@ def retrieve_documents(
     if search_method == "similarity_score_threshold":
         search_kwargs["score_threshold"] = score_threshold
     retriever = vector_index.as_retriever(search_kwargs=search_kwargs, search_type=search_method)
-    docs = retriever.invoke(question)
-    if reranker and docs:
-        reranker.top_n = vector_rerank_top_n
-        reranked = []
-        for hit in reranker.compress_documents(docs, question):
-            # The reranker returns bare copies: metadata is only {"id": position in docs, "relevance_score"}.
-            # Put the original metadata (source, page) back.
-            original = docs[hit.metadata["id"]] if "id" in hit.metadata else hit
-            score = float(hit.metadata.get("relevance_score", 0.0))
-            reranked.append(
-                Document(page_content=hit.page_content, metadata={**original.metadata, "relevance_score": score})
-            )
-        docs = reranked
-    return docs
+    candidates = retriever.invoke(question)
+    final = rerank_documents(reranker, candidates, question, vector_rerank_top_n) if reranker else candidates
+    return RetrievalResult(candidates=candidates, final=final)
+
+
+def retrieve_documents(vector_index: FAISS, question: str, **kwargs) -> list[Document]:
+    """The passages baseline_search gives to the model (same parameters as baseline_search)."""
+    return baseline_search(vector_index, question, **kwargs).final
+
+
+def bm25_tokenize(text: str) -> list[str]:
+    """Lowercase words and numbers (accents kept, punctuation dropped), no stemming: the questions may be
+    Italian and the documents English, so only exact terms such as place names are worth matching."""
+    return re.findall(r"\w+", text.lower())
+
+
+def build_bm25(docs: list[Document], k: int) -> BM25Retriever:
+    """A BM25 keyword index over docs, returning k results per query."""
+    return BM25Retriever.from_documents(docs, preprocess_func=bm25_tokenize, k=k)
+
+
+def reciprocal_rank_fusion(rankings: list[list[Document]], rrf_k: int = 60, limit: int | None = None) -> list[Document]:
+    """Merge rankings by summing 1 / (rrf_k + rank) (rank from 1). The same chunk (same text) found by
+    several rankings counts once and keeps the first copy seen; ties keep the order of first appearance."""
+    scores: dict[str, float] = {}
+    first_seen: dict[str, Document] = {}
+    for ranking in rankings:
+        for rank, document in enumerate(ranking, start=1):
+            key = document.page_content
+            first_seen.setdefault(key, document)
+            scores[key] = scores.get(key, 0.0) + 1 / (rrf_k + rank)
+    order = sorted(first_seen, key=lambda key: -scores[key])  # stable: ties keep first appearance
+    return [first_seen[key] for key in order[:limit]]
+
+
+def hybrid_search(
+    vector_index: FAISS,
+    question: str,
+    bm25: BM25Retriever | None = None,
+    reranker: OpenVINOReranker | None = None,
+    candidates: int = 20,
+    rrf_k: int = 60,
+    vector_rerank_top_n: int = 2,
+    rerank_threshold: float = 0.0,
+) -> RetrievalResult:
+    """
+    Vector search and BM25 (no similarity threshold), fused with reciprocal rank fusion into `candidates`
+    passages; the reranker keeps the best vector_rerank_top_n and drops those scoring below
+    rerank_threshold. Without a reranker the first vector_rerank_top_n of the fusion are kept.
+    A question with no usable keyword (e.g. "?") uses the vector search alone.
+    """
+    rankings = [vector_index.similarity_search(question, k=candidates)]
+    if bm25 is not None and bm25_tokenize(question):
+        bm25.k = candidates
+        rankings.append(bm25.invoke(question))
+    fused = reciprocal_rank_fusion(rankings, rrf_k=rrf_k, limit=candidates)
+    if reranker is None:
+        return RetrievalResult(candidates=fused, final=fused[:vector_rerank_top_n])
+    reranked = rerank_documents(reranker, fused, question, vector_rerank_top_n)
+    final = [d for d in reranked if d.metadata["relevance_score"] >= rerank_threshold]
+    return RetrievalResult(candidates=fused, final=final)
