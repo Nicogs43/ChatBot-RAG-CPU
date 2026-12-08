@@ -61,3 +61,9 @@ def test_set_values_are_typed():
 def test_set_without_equals_is_an_error():
     with pytest.raises(ValueError, match="KEY=VALUE"):
         parse_overrides(["candidates"])
+
+
+def test_load_gold_skips_questions_without_pages(tmp_path):
+    path = tmp_path / "gold_pages.csv"
+    path.write_text('question_index,pages,note\n0,3,\n1,,"not in the PDF"\n2,5,\n', encoding="utf-8")
+    assert load_gold(path) == {0: {3}, 2: {5}}

@@ -1,7 +1,8 @@
 """Measure the retrieval alone (no language model) on the 25 evaluation questions, in English and Italian.
 
 For every question data/retrieval_eval/gold_pages.csv lists the PDF pages (PyPDFLoader indices, as in the
-chunk metadata) that hold the answer. A passage is a hit when its page is one of them.
+chunk metadata) that hold the answer. A passage is a hit when its page is one of them. Questions whose
+answer is not in the PDF have no pages and are left out.
 
     uv run python retrieval_bench.py --profiles baseline hybrid_m3 --langs en it
     uv run python retrieval_bench.py --profiles hybrid_m3 --set candidates=30 --set rerank_threshold=0.1 --tag c30_t01
@@ -33,9 +34,12 @@ GOLD_PATH = RETRIEVAL_EVAL_DIR / "gold_pages.csv"
 
 
 def load_gold(path: Path) -> dict[int, set[int]]:
-    """question_index -> gold pages, from a CSV with question_index, pages ("3;4") and note."""
-    gold = pd.read_csv(path, dtype={"pages": str})
-    return {int(row.question_index): {int(p) for p in str(row.pages).split(";")} for row in gold.itertuples()}
+    """question_index -> gold pages, from a CSV with question_index, pages ("3;4") and note.
+
+    Questions with no pages (the answer is not in the PDF) are left out.
+    """
+    gold = pd.read_csv(path, dtype={"pages": str}, keep_default_na=False)
+    return {int(row.question_index): {int(p) for p in row.pages.split(";")} for row in gold.itertuples() if row.pages}
 
 
 def first_hit_rank(docs: list[Document], gold_pages: set[int]) -> int | None:
@@ -86,6 +90,8 @@ def parse_overrides(items: list[str]) -> dict:
 def run(retriever, questions: list[str], gold: dict[int, set[int]]) -> list[dict]:
     rows = []
     for index, question in enumerate(questions):
+        if index not in gold:
+            continue
         start = time.perf_counter()
         result = retriever.search(question)
         seconds = time.perf_counter() - start
