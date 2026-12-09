@@ -5,7 +5,7 @@ from pathlib import Path
 # Assets (models, indexes, documents) are resolved from DATA_ROOT: the repository root during development, the
 # data folder of an installed copy when MARINECHAT_DATA is set (see installer/README.md).
 ROOT = Path(__file__).resolve().parent.parent
-INSTALLED = "MARINECHAT_DATA" in os.environ
+INSTALLED = bool(os.environ.get("MARINECHAT_DATA"))  # an empty value counts as unset
 DATA_ROOT = Path(os.environ["MARINECHAT_DATA"]).resolve() if INSTALLED else ROOT
 DOCUMENTS_DIR = DATA_ROOT / "documents" if INSTALLED else ROOT / "samples"
 CACHE_DIR = DATA_ROOT / "cache"  # data downloaded by the future online tools

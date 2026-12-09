@@ -42,15 +42,27 @@ def _files(local: Path, path_in_repo: str):
             yield file, f"{path_in_repo}/{relative.as_posix()}"
 
 
+def stale_files(manifest: Manifest, uploaded: set[str], repo_files: list[str]) -> list[str]:
+    """Repo files inside an asset folder that the new upload no longer has (e.g. after a re-export).
+
+    fetch_assets downloads <folder>/*, so without deleting them every installed copy would keep downloading them.
+    """
+    folders = [f"{a.path}/" for a in manifest.assets if a.check]
+    return sorted(f for f in repo_files if f.startswith(tuple(folders)) and f not in uploaded)
+
+
 def publish(manifest: Manifest, source_root: Path, api) -> str:
-    from huggingface_hub import CommitOperationAdd
+    from huggingface_hub import CommitOperationAdd, CommitOperationDelete
 
     api.create_repo(manifest.hf_repo, exist_ok=True)
-    operations = [
-        CommitOperationAdd(path_in_repo=in_repo, path_or_fileobj=str(file))
+    files = [
+        (file, in_repo)
         for local, path_in_repo in upload_plan(manifest, source_root)
         for file, in_repo in _files(local, path_in_repo)
     ]
+    operations = [CommitOperationAdd(path_in_repo=in_repo, path_or_fileobj=str(file)) for file, in_repo in files]
+    stale = stale_files(manifest, {in_repo for _, in_repo in files}, api.list_repo_files(manifest.hf_repo))
+    operations += [CommitOperationDelete(path_in_repo=path) for path in stale]
     info = api.create_commit(manifest.hf_repo, operations, commit_message="Publish MarineChat installer assets")
     return info.oid
 

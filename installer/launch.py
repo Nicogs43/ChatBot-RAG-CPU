@@ -37,9 +37,13 @@ def is_running(url: str = URL, timeout: float = 1.0) -> bool:
 
 
 def chat_env(base: Mapping[str, str], data_root: Path) -> dict[str, str]:
+    # HF_HOME next to data/, the folder install.ps1 uses: nothing goes to the user's ~/.cache/huggingface.
+    hf_home = data_root.parent / "hf"
     return {
         **base,
         "MARINECHAT_DATA": str(data_root),
+        "HF_HOME": str(hf_home),
+        "HF_XET_CACHE": str(hf_home / "xet"),
         "HF_HUB_OFFLINE": "1",
         "TRANSFORMERS_OFFLINE": "1",
         "GRADIO_ANALYTICS_ENABLED": "False",
@@ -82,13 +86,21 @@ def acquire_instance_lock(path: Path):
     return handle
 
 
-def wait_until_running(timeout: float = 900, interval: float = 2) -> bool:
+def wait_for_other_launcher(lock_path: Path, timeout: float = 900, interval: float = 2, url: str = URL):
+    """Wait while another launcher, holding the lock, starts the chat.
+
+    Returns the lock if that launcher exits before the page is up (it failed: this one starts the chat itself, and
+    shows the error, instead of waiting for nothing), None once the page is up or on timeout.
+    """
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
-        if is_running():
-            return True
+        if is_running(url):
+            return None
+        lock = acquire_instance_lock(lock_path)
+        if lock is not None:
+            return lock
         time.sleep(interval)
-    return False
+    return None
 
 
 def run_logged(command: list[str], env: dict[str, str], log_path: Path) -> int:
@@ -114,12 +126,14 @@ def main(argv=None) -> int:
     data_root = args.data_root.resolve()
 
     logs = data_root.parent / "logs"
-    lock = acquire_instance_lock(logs / "chat.lock")
-    if lock is None:  # another launcher is running the chat, or still loading the model
-        if not is_running():
-            print("MarineChat si sta già avviando in un'altra finestra: la pagina si apre appena è pronta.", flush=True)
-            if not wait_until_running():
-                return 1
+    lock_path = logs / "chat.lock"
+    lock = acquire_instance_lock(lock_path)
+    if lock is None and not is_running():  # another launcher is still loading the model
+        print("MarineChat si sta già avviando in un'altra finestra: la pagina si apre appena è pronta.", flush=True)
+        lock = wait_for_other_launcher(lock_path)
+        if lock is None and not is_running():
+            return 1  # timed out
+    if lock is None:  # the chat of another launcher is up
         webbrowser.open(URL)
         return 0
     print("Avvio MarineChat: la pagina si apre nel browser appena il modello è caricato.", flush=True)

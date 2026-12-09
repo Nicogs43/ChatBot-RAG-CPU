@@ -10,6 +10,7 @@ git né Python: l'utente scarica `MarineChat-Installer.zip` dall'ultima release 
 ```text
 %LOCALAPPDATA%\MarineChat\
   uv\                 uv (versione fissata in build_installer.py), la sua cache e il Python che scarica
+  hf\                 HF_HOME di installer e chat (cache di huggingface_hub e hf_xet), al posto di ~\.cache\huggingface
   app\                codice della release + .venv (uv sync --frozen --no-dev); sostituito a ogni aggiornamento
   data\               mai svuotata da installazione o aggiornamento
     model\  models\  reranker\  vectorstore_bge-m3_800_100\  documents\  cache\  .env
@@ -29,8 +30,8 @@ l'installazione non serve internet.
 | --- | --- |
 | `manifest.json` | repo HuggingFace degli asset, **revisione fissata** (hash del commit HF), modello consigliato, profilo, spazio richiesto, elenco degli asset |
 | `manifest.py` | lettura/scrittura del manifest |
-| `fetch_assets.py` | sul PC installato: scarica gli asset in `data\` (riprende i download interrotti), crea `documents\`, `cache\`, `.env`, rimuove i modelli non più nel manifest. L'installer lo esegue due volte: con `--no-prune` dalla nuova copia prima di sostituire `app\` (se il download fallisce la versione installata resta intera), poi con `--skip-download` per la pulizia |
-| `publish_assets.py` | per lo sviluppatore: carica gli asset su HF in un solo commit e scrive l'hash nel manifest |
+| `fetch_assets.py` | sul PC installato: scarica gli asset in `data\` (riprende i download interrotti), crea `documents\`, `cache\`, `.env`, rimuove modelli (SLM, embedder, reranker) e indici non più nel manifest (mai `documents\`, `cache\`, `.env`). L'installer lo esegue due volte: con `--no-prune` dalla nuova copia prima di sostituire `app\` (se il download fallisce la versione installata resta intera), poi con `--skip-download` per la pulizia |
+| `publish_assets.py` | per lo sviluppatore: carica gli asset su HF in un solo commit (cancellando i file che un asset riesportato non ha più) e scrive l'hash nel manifest |
 | `launch.py` | avvia la chat offline sulla porta fissa 7860 (`main_gradio.py --port`); un lock in `logs\chat.lock` impedisce una seconda copia, anche mentre il modello carica: il secondo doppio clic aspetta e apre solo il browser |
 | `build_installer.py` | crea `dist/MarineChat-Installer.zip` per una release |
 | `windows/install.ps1` | l'installer (i segnaposto `__...__` li riempie `build_installer.py`); rilanciato riprende da dove si era fermato |

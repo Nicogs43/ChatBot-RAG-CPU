@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pytest
 
 from manifest import Asset, Manifest
-from publish_assets import publish, upload_plan
+from publish_assets import publish, stale_files, upload_plan
 
 MANIFEST = Manifest(
     hf_repo="me/assets",
@@ -41,8 +41,12 @@ def test_upload_plan_fails_on_missing_source(tmp_path):
 
 
 class FakeApi:
-    def __init__(self):
+    def __init__(self, repo_files=()):
         self.repos, self.commits = [], []
+        self.repo_files = list(repo_files)
+
+    def list_repo_files(self, repo_id, **kwargs):
+        return self.repo_files
 
     def create_repo(self, repo_id, exist_ok=False, **kwargs):
         self.repos.append((repo_id, exist_ok))
@@ -58,3 +62,22 @@ def test_publish_makes_one_commit_and_returns_its_sha(tmp_path):
     assert publish(MANIFEST, tmp_path, api) == "f" * 40
     assert api.repos == [("me/assets", True)]
     assert api.commits == [["documents/doc.pdf", "model/m/openvino_model.xml", "model/m/sub/tokenizer.json"]]
+
+
+def test_publish_deletes_files_a_reexported_asset_no_longer_has(tmp_path):
+    make_sources(tmp_path)
+    api = FakeApi(["model/m/openvino_model.xml", "model/m/old_detokenizer.bin", "documents/doc.pdf", ".gitattributes"])
+    publish(MANIFEST, tmp_path, api)
+    assert api.commits == [
+        [
+            "documents/doc.pdf",
+            "model/m/old_detokenizer.bin",  # the delete operation
+            "model/m/openvino_model.xml",
+            "model/m/sub/tokenizer.json",
+        ]
+    ]
+
+
+def test_stale_files_leaves_files_outside_asset_folders():
+    repo = ["model/m/a.bin", "model/m2/b.bin", "model/m/sub/c.json", "documents/old.pdf", "README.md"]
+    assert stale_files(MANIFEST, {"model/m/sub/c.json"}, repo) == ["model/m/a.bin"]

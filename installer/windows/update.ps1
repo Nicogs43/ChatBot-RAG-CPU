@@ -7,14 +7,6 @@ $ProgressPreference = 'SilentlyContinue'
 $Repo = 'Nicogs43/ChatBot-RAG-CPU'
 $MC = Join-Path $env:LOCALAPPDATA 'MarineChat'
 
-function Stop-MarineChat {
-    # The chat runs on the Python of app\.venv; it must stop before app\ is replaced.
-    $venv = Join-Path $MC 'app\.venv'
-    Get-CimInstance Win32_Process -Filter "Name = 'python.exe'" |
-        Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith($venv, [StringComparison]::OrdinalIgnoreCase) } |
-        ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
-}
-
 function Exit-WithMessage([string]$Text, [string]$Color = 'White', [int]$Code = 0) {
     Write-Host $Text -ForegroundColor $Color
     Read-Host 'Premi Invio per chiudere' | Out-Null
@@ -51,8 +43,8 @@ catch {
     Exit-WithMessage "Non riesco a scaricare l'aggiornamento: MarineChat resta com'è." 'Yellow'
 }
 
+# install.ps1 closes a running chat itself, just before it replaces app\.
 Write-Host "Aggiorno MarineChat da $installed a $($release.tag_name). Se la chat è aperta verrà chiusa."
-Stop-MarineChat
 & (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') -NoProfile -ExecutionPolicy Bypass `
     -File (Join-Path $work 'install.ps1') -Quiet
 $code = $LASTEXITCODE

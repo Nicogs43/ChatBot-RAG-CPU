@@ -25,6 +25,10 @@ $env:UV_CACHE_DIR = Join-Path $UvDir 'cache'
 $env:UV_PYTHON_INSTALL_DIR = Join-Path $UvDir 'python'
 $env:UV_PYTHON_PREFERENCE = 'only-managed'
 $env:UV_NO_CONFIG = '1'
+# Same for huggingface_hub: its token/metadata and hf_xet's chunk cache would go to %USERPROFILE%\.cache\huggingface.
+# HF_XET_CACHE is set too, so that a value the user set for it does not take precedence over HF_HOME.
+$env:HF_HOME = Join-Path $MC 'hf'
+$env:HF_XET_CACHE = Join-Path $env:HF_HOME 'xet'
 
 $script:Step = ''
 
@@ -51,7 +55,9 @@ function Test-Requirements {
     $drive = Get-PSDrive -Name ($env:LOCALAPPDATA.Substring(0, 1))
     $freeGb = [math]::Floor($drive.Free / 1GB)
     $needed = $RequiredFreeGb
-    if (Test-Path (Join-Path $Data 'model')) { $needed = 2 }  # already installed: an update needs much less
+    # Already installed: room for the new app\ and its venv. fetch_assets.py then checks the space for the assets
+    # against what the new manifest actually still needs to download.
+    if (Test-Path (Join-Path $Data 'model')) { $needed = 2 }
     if ($freeGb -lt $needed) {
         throw "Servono almeno $needed GB liberi sul disco $($drive.Name):, ce ne sono $freeGb."
     }
@@ -102,9 +108,21 @@ function Install-Assets {
         (Join-Path $staging 'installer\fetch_assets.py'), '--data-root', $Data, '--no-prune')
 }
 
+function Stop-MarineChat {
+    # A running chat keeps the DLLs in app\.venv loaded, so app\ cannot be renamed. app\.venv\Scripts\python.exe is
+    # only uv's venv launcher: the real interpreter (running launch.py and main_gradio.py) is a child process from
+    # uv\python, so match every Python under $MC and kill whole trees.
+    $prefix = $MC.TrimEnd('\') + '\'
+    $running = @(Get-CimInstance Win32_Process -Filter "Name = 'python.exe' OR Name = 'pythonw.exe'" |
+        Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) })
+    if ($running.Count -gt 0) { Write-Host 'Chiudo la chat di MarineChat ancora aperta.' }
+    $running | ForEach-Object { & cmd.exe /c "taskkill /PID $($_.ProcessId) /T /F >nul 2>&1" }
+}
+
 function Switch-App {
     # Swap only now that the new copy and its assets are complete; on failure the old one is put back.
     Write-Step 'Sostituisco la versione precedente'
+    Stop-MarineChat
     $staging = Join-Path $MC 'app.new'
     $old = Join-Path $MC 'app.old'
     if (Test-Path $old) { Remove-Item -Recurse -Force $old }
