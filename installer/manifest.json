@@ -1,14 +1,29 @@
 {
   "hf_repo": "Nicogs43/marinechat-assets",
-  "revision": "",
+  "revision": "256d5f4d06aa7ef763131d6b5d1b1ebd4ab1ee4b",
   "model": "qwen_0.5b",
   "profile": "hybrid_m3",
   "required_free_gb": 6,
   "assets": [
-    {"path": "model/Qwen/Qwen2.5-0.5B-Instruct", "check": "openvino_model.xml"},
-    {"path": "models/BAAI/bge-m3", "check": "openvino_model.xml"},
-    {"path": "reranker/bge-reranker-v2-m3_quantized", "check": "openvino_model.xml"},
-    {"path": "vectorstore_bge-m3_800_100", "check": "index.faiss"},
-    {"path": "documents/Ports_chapters_10_to_20.pdf", "check": null}
+    {
+      "path": "model/Qwen/Qwen2.5-0.5B-Instruct",
+      "check": "openvino_model.xml"
+    },
+    {
+      "path": "models/BAAI/bge-m3",
+      "check": "openvino_model.xml"
+    },
+    {
+      "path": "reranker/bge-reranker-v2-m3_quantized",
+      "check": "openvino_model.xml"
+    },
+    {
+      "path": "vectorstore_bge-m3_800_100",
+      "check": "index.faiss"
+    },
+    {
+      "path": "documents/Ports_chapters_10_to_20.pdf",
+      "check": null
+    }
   ]
 }
